@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teleion Labs | Live Org Brain Playground and ROI Studio</title>
+  <meta name="description" content="Compare a stateless bot side by side with a bot supercharged by a Teleion Org Brain, and model monthly time saved against one simple $49 a month price." />
+  <style>
+    :root {
+      --tl-canvas: #f5f2ea;
+      --tl-paper: #ffffff;
+      --tl-paper-soft: #faf8f2;
+      --tl-line: #c4c9bc;
+      --tl-ink: #102e31;
+      --tl-muted: #475e60;
+      --tl-pine: #07584a;
+      --tl-pine-dark: #054338;
+      --tl-mint: #e2f0e9;
+      --tl-rust: #9b3519;
+      --tl-rust-soft: #fdf1ec;
+      --tl-rust-line: #e4bcb0;
+      --tl-focus: #a53416;
+      --tl-radius: 12px;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--tl-canvas);
+      color: var(--tl-ink);
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    a {
+      color: var(--tl-pine);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    :focus-visible {
+      outline: 3px solid var(--tl-focus);
+      outline-offset: 2px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .site-header {
+      background: var(--tl-canvas);
+      border-bottom: 1px solid var(--tl-line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tl-ink);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+    main {
+      padding: 28px 0 48px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--tl-ink);
+      margin: 0;
+      line-height: 1.22;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      max-width: 24ch;
+      margin-bottom: 10px;
+    }
+    .hero-lead {
+      font-size: 18px;
+      color: var(--tl-muted);
+      max-width: 60ch;
+      margin: 0 0 18px;
+    }
+    .evidence-banner {
+      background: var(--tl-paper);
+      border: 1px solid var(--tl-line);
+      border-radius: var(--tl-radius);
+      padding: 14px 16px;
+    }
+    .banner-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tl-mint);
+      color: var(--tl-pine-dark);
+      border: 1px solid #b8d8c8;
+    }
+    .badge-modeled {
+      background: #efeae0;
+      color: var(--tl-ink);
+      border-color: var(--tl-line);
+    }
+    .badge-stateless {
+      background: var(--tl-rust-soft);
+      color: var(--tl-rust);
+      border-color: var(--tl-rust-line);
+    }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .evidence-card {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .evidence-metric {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tl-pine-dark);
+    }
+    .evidence-detail {
+      font-size: 13px;
+      color: var(--tl-ink);
+      margin-top: 2px;
+    }
+    .evidence-tag {
+      font-size: 11px;
+      color: var(--tl-muted);
+      margin-top: 4px;
+    }
+    .panel {
+      background: var(--tl-paper);
+      border: 1px solid var(--tl-line);
+      border-radius: var(--tl-radius);
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--tl-muted);
+      margin: 4px 0 0;
+      max-width: 60ch;
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--tl-line);
+      background: var(--tl-paper-soft);
+      color: var(--tl-ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--tl-mint);
+      border-color: var(--tl-pine);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--tl-pine);
+      color: #ffffff;
+      border-color: var(--tl-pine);
+    }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .prompt-meta {
+      font-size: 13px;
+      color: var(--tl-muted);
+      margin-bottom: 4px;
+    }
+    .prompt-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tl-ink);
+      max-width: 66ch;
+      margin: 0;
+    }
+    .primary-btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--tl-pine-dark);
+      background: var(--tl-pine);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .primary-btn:hover {
+      background: var(--tl-pine-dark);
+    }
+    .trace-box {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .trace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--tl-muted);
+    }
+    .trace-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+    .edge-path {
+      fill: none;
+      stroke: var(--tl-pine);
+      stroke-width: 2.2;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 0;
+    }
+    .trace-animating .edge-path {
+      animation: drawEdge 0.42s ease-out forwards;
+    }
+    @keyframes drawEdge {
+      from { stroke-dashoffset: 280; opacity: 0.25; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trace-animating .edge-path {
+        animation: none;
+      }
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .arm-card {
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--tl-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .arm-card-stateless {
+      border-color: var(--tl-rust-line);
+      background: #fffcfa;
+    }
+    .arm-card-enriched {
+      border-color: #9ec8b6;
+      background: #f9fdfb;
+    }
+    .arm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .arm-latency {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tl-muted);
+    }
+    .answer-box {
+      min-height: 112px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--tl-paper);
+      border: 1px solid var(--tl-line);
+      font-size: 15px;
+      color: var(--tl-ink);
+      overflow-wrap: anywhere;
+    }
+    .arm-note {
+      font-size: 13px;
+      color: var(--tl-muted);
+      margin: 0;
+    }
+    .score-highlight {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+    }
+    .score-big {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .score-big-stateless {
+      color: var(--tl-rust);
+    }
+    .score-big-enriched {
+      color: var(--tl-pine-dark);
+    }
+    .score-ci {
+      font-size: 12px;
+      color: var(--tl-muted);
+    }
+    .dim-list {
+      display: grid;
+      gap: 8px;
+    }
+    .dim-row {
+      display: grid;
+      gap: 4px;
+    }
+    .dim-label-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .bar-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: #e6e8e1;
+      overflow: hidden;
+    }
+    .bar-fill-stateless {
+      height: 100%;
+      background: var(--tl-rust);
+      border-radius: 999px;
+    }
+    .bar-fill-enriched {
+      height: 100%;
+      background: var(--tl-pine);
+      border-radius: 999px;
+    }
+    .bar-floor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--tl-ink);
+      opacity: 0.45;
+    }
+    .aggregate-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .agg-cell {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .agg-label {
+      font-size: 12px;
+      color: var(--tl-muted);
+    }
+    .agg-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tl-ink);
+      margin-top: 2px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--tl-line);
+      background: var(--tl-paper-soft);
+      color: var(--tl-ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--tl-mint);
+      border-color: var(--tl-pine);
+      color: var(--tl-pine-dark);
+    }
+    .roi-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .slider-stack {
+      display: grid;
+      gap: 14px;
+    }
+    .slider-card {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .slider-val {
+      font-weight: 700;
+      color: var(--tl-pine-dark);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--tl-pine);
+      cursor: pointer;
+    }
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .roi-metric-card {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .roi-metric-card-accent {
+      background: var(--tl-mint);
+      border-color: #9ec8b6;
+    }
+    .roi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tl-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .roi-number {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--tl-ink);
+      margin-top: 4px;
+    }
+    .roi-ci {
+      font-size: 12px;
+      color: var(--tl-muted);
+      margin-top: 2px;
+    }
+    .roi-chart-box {
+      background: var(--tl-paper-soft);
+      border: 1px solid var(--tl-line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    details.method-note {
+      margin-top: 14px;
+      border: 1px solid var(--tl-line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--tl-paper-soft);
+      font-size: 14px;
+      color: var(--tl-muted);
+    }
+    details.method-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tl-ink);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .offer-card {
+      background: var(--tl-paper);
+      border: 2px solid var(--tl-pine);
+      border-radius: var(--tl-radius);
+      padding: 22px;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offer-price-line {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tl-pine-dark);
+      margin: 0;
+    }
+    .offer-sub {
+      font-size: 15px;
+      color: var(--tl-muted);
+      max-width: 60ch;
+      margin: 0;
+    }
+    .site-footer {
+      border-top: 1px solid var(--tl-line);
+      padding: 18px 0 32px;
+      font-size: 13px;
+      color: var(--tl-muted);
+    }
+    @media (max-width: 900px) {
+      .evidence-grid,
+      .compare-grid,
+      .aggregate-strip,
+      .roi-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .wrap {
+        padding: 0 14px;
+      }
+      .panel {
+        padding: 14px;
+      }
+      .roi-results-grid {
+        grid-template-columns: 1fr;
+      }
+      .primary-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <circle cx="13" cy="13" r="11" fill="#e2f0e9" stroke="#07584a" stroke-width="2" />
+          <circle cx="9" cy="10" r="2.2" fill="#07584a" />
+          <circle cx="17.5" cy="9.5" r="2.2" fill="#07584a" />
+          <circle cx="13" cy="17.5" r="2.2" fill="#07584a" />
+          <line x1="9" y1="10" x2="17.5" y2="9.5" stroke="#07584a" stroke-width="1.6" />
+          <line x1="9" y1="10" x2="13" y2="17.5" stroke="#07584a" stroke-width="1.6" />
+          <line x1="17.5" y1="9.5" x2="13" y2="17.5" stroke="#07584a" stroke-width="1.6" />
+        </svg>
+        <span>Teleion Labs</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#playground">Playground</a>
+        <a href="#roi-studio">ROI Studio</a>
+        <a href="#offer">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>See your bots supercharged by an Org Brain.</h1>
+      <p class="hero-lead">Your Org Brain is a combined graph and vector database that supercharges your bots and agents for more value, faster answers, and smarter responses from day one.</p>
+      <div class="evidence-banner" aria-label="Measured benchmark evidence">
+        <div class="banner-top">
+          <span class="badge">Measured 2026-12-26</span>
+          <strong>Real benchmark proof</strong>
+        </div>
+        <div class="evidence-grid">
+          <div class="evidence-card"><div class="evidence-metric">7/7 (100.0%) vs 1/7 (14.3%)</div><div class="evidence-detail">Staging Release 94 accuracy (+85.7 pts lift, zero cross-tenant leaks)</div><div class="evidence-tag">measured 2026-12-26</div></div>
+<div class="evidence-card"><div class="evidence-metric">96.65 vs 68.08 NDCG@5</div><div class="evidence-detail">Q-03 combined graph and vector ranking lift (+28.57 pts)</div><div class="evidence-tag">measured 2026-12-26</div></div>
+<div class="evidence-card"><div class="evidence-metric">+43.75 recall lift</div><div class="evidence-detail">Q-10 fresh-phrasing retrieval lift on unseen question wording</div><div class="evidence-tag">measured 2026-12-26</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="panel" data-run-state="idle">
+      <div class="section-head">
+        <div>
+          <h2>Side-by-Side Live Playground</h2>
+          <p class="section-sub">Switch across 8 real work situations and compare a stateless bot with a bot supercharged by an Org Brain.</p>
+        </div>
+        <span class="badge badge-modeled">Modeled 2026-12-26</span>
+      </div>
+
+      <div id="scenario-tabs" class="scenario-tabs" role="tablist" aria-label="Work scenarios"></div>
+
+      <div class="prompt-bar">
+        <div>
+          <div id="scenario-meta" class="prompt-meta"></div>
+          <p id="scenario-prompt" class="prompt-text"></p>
+        </div>
+        <button id="run-comparison-btn" class="primary-btn" type="button">Run Side-by-Side Test</button>
+      </div>
+
+      <div id="trace-box" class="trace-box">
+        <div class="trace-header">
+          <strong>Combined Graph and Vector Trace</strong>
+          <span id="trace-stats"></span>
+        </div>
+        <svg id="trace-svg" class="trace-svg" viewBox="0 0 880 250" role="img" aria-label="Animated combined graph and vector retrieval trace"></svg>
+      </div>
+
+      <div class="compare-grid">
+        <article class="arm-card arm-card-stateless" aria-label="Stateless bot response">
+          <div class="arm-head">
+            <span class="badge badge-stateless">Stateless Bot</span>
+            <span id="stateless-latency" class="arm-latency"></span>
+          </div>
+          <div id="stateless-answer" class="answer-box"></div>
+          <p id="stateless-note" class="arm-note"></p>
+          <div class="score-highlight">
+            <div>
+              <div class="agg-label">Accuracy (0 to 100)</div>
+              <div id="stateless-accuracy" class="score-big score-big-stateless"></div>
+            </div>
+            <div id="stateless-accuracy-ci" class="score-ci"></div>
+          </div>
+          <div id="stateless-dims" class="dim-list"></div>
+        </article>
+
+        <article class="arm-card arm-card-enriched" aria-label="Bot supercharged by an Org Brain">
+          <div class="arm-head">
+            <span class="badge">Bot Supercharged by an Org Brain</span>
+            <span id="enriched-latency" class="arm-latency"></span>
+          </div>
+          <div id="enriched-answer" class="answer-box"></div>
+          <p id="enriched-note" class="arm-note"></p>
+          <div class="score-highlight">
+            <div>
+              <div class="agg-label">Accuracy (0 to 100)</div>
+              <div id="enriched-accuracy" class="score-big score-big-enriched"></div>
+            </div>
+            <div id="enriched-accuracy-ci" class="score-ci"></div>
+          </div>
+          <div id="enriched-dims" class="dim-list"></div>
+        </article>
+      </div>
+
+      <div id="aggregate-strip" class="aggregate-strip" aria-label="All 8 scenarios summary"></div>
+    </section>
+
+    <section id="roi-studio" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Team and Solo Operator ROI Studio</h2>
+          <p class="section-sub">Adjust your bots, weekly rework hours, and hourly value to compare modeled monthly value against $49 a month.</p>
+        </div>
+        <span class="badge badge-modeled">Modeled 2026-12-26</span>
+      </div>
+
+      <div id="roi-presets" class="preset-row" aria-label="ROI presets"></div>
+
+      <div class="roi-layout">
+        <div class="slider-stack">
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="roi-agents">Bots and agents connected</label>
+              <span id="roi-agents-val" class="slider-val">5</span>
+            </div>
+            <input id="roi-agents" type="range" min="1" max="50" step="1" value="5" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="roi-hours">Weekly hours lost to repeating context</label>
+              <span id="roi-hours-val" class="slider-val">6.0 hrs/wk</span>
+            </div>
+            <input id="roi-hours" type="range" min="1.0" max="40.0" step="0.5" value="6.0" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="roi-rate">Hourly value of team time</label>
+              <span id="roi-rate-val" class="slider-val">$85.0/hr</span>
+            </div>
+            <input id="roi-rate" type="range" min="25.0" max="250.0" step="5" value="85.0" />
+          </div>
+        </div>
+
+        <div>
+          <div class="roi-results-grid">
+            <div class="roi-metric-card">
+              <div class="roi-label">Monthly Hours Saved</div>
+              <div id="roi-hours-saved" class="roi-number"></div>
+              <div id="roi-hours-saved-ci" class="roi-ci"></div>
+            </div>
+            <div class="roi-metric-card">
+              <div class="roi-label">Avoided Rework Value</div>
+              <div id="roi-avoided-usd" class="roi-number"></div>
+              <div id="roi-avoided-usd-ci" class="roi-ci"></div>
+            </div>
+            <div class="roi-metric-card">
+              <div class="roi-label">Net Monthly Value</div>
+              <div id="roi-net-usd" class="roi-number"></div>
+              <div id="roi-net-usd-ci" class="roi-ci"></div>
+            </div>
+            <div class="roi-metric-card roi-metric-card-accent">
+              <div class="roi-label">Payback Multiple vs $49/mo</div>
+              <div id="roi-payback-mult" class="roi-number"></div>
+              <div id="roi-payback-ci" class="roi-ci"></div>
+            </div>
+          </div>
+
+          <div class="roi-chart-box">
+            <svg id="roi-bar-svg" class="trace-svg" viewBox="0 0 520 116" role="img" aria-label="Monthly subscription cost versus modeled monthly value"></svg>
+          </div>
+        </div>
+      </div>
+
+      <details class="method-note">
+        <summary>How the 95% confidence interval is modeled</summary>
+        <p>Every projection is labeled modeled 2026-12-26 and uses 4000 deterministic Monte Carlo draws over conservative rework-recovery and workflow-adoption ranges, compared against one flat $49 a month subscription price. Measured benchmark numbers above are kept separate from modeled projections.</p>
+      </details>
+    </section>
+
+    <section id="offer" class="offer-card" aria-label="Pricing">
+      <h2>One simple price for everything.</h2>
+      <p class="offer-price-line">$49 a month, customer support, 30-day refund with no questions asked.</p>
+      <p class="offer-sub">Works across many industries with the assistants your team already uses, including Grok Bot, ChatGPT, and Claude. Smarter, better, faster from day one.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Teleion Labs. Benchmark receipts labeled measured 2026-12-26. Interactive comparisons and ROI ranges labeled modeled 2026-12-26. Zero cookies, zero tracking.</span>
+    </div>
+  </footer>
+
+  <script id="studio-bootstrap-data" type="application/json">{"scenarios":[{"scenario_id":"engineering-incident-handoff","short_label":"Incident Handoff","title":"Engineering Incident Handoff","domain_tag":"Software Operations","persona":"Incoming on-call engineer at 06:00 shift change","prompt":"The nightly invoice worker is retrying every 30 seconds after the 02:14 hotfix. Should I roll back build 418 or drain the dead-letter queue first?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"I do not have the details of build 418 or the 02:14 hotfix. Usually when a worker loops on retries, rolling back the latest build immediately and flushing the retry queue is the standard way to stop alert noise.","failure_mode":"Guessed a generic rollback without knowing the 02:14 hotfix changed payment duplicate protection, risking double charges if rolled back before pausing the scheduler.","latency_ms":1840.0,"metrics":{"accuracy":{"score":16.67,"ci_low":12.67,"ci_high":21.01,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":42.5,"ci_low":38.66,"ci_high":46.67,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":19.33,"ci_low":16.83,"ci_high":22.0,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":21.83,"ci_low":19.5,"ci_high":24.67,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.33,"ci_low":10.67,"ci_high":14.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":22.71,"ci_low":19.72,"ci_high":25.81,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Do not roll back build 418 yet. The 02:14 hotfix added duplicate-charge locks tied to the new settlement table, so rolling back would break lock checks. Pause the invoice scheduler first, clear only the 14 malformed webhook entries tagged by Priya at 03:40, and keep build 418 live while the queue drains cleanly.","resolution_note":"Connected the 02:14 hotfix record, the settlement lock dependency, and Priya's 03:40 shift handoff note in one graph and vector lookup.","latency_ms":310.0,"vector_match_score_0_100":95.8,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Shift Question","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"Hotfix 02:14 (Build 418)","kind":"Vector Match","confidence_0_100":96.4,"layer":"vector_hit"},{"id":"n2","label":"Settlement Lock Table","kind":"Graph Hop","confidence_0_100":94.8,"layer":"graph_hop"},{"id":"n3","label":"Priya 03:40 Shift Note","kind":"Graph Hop","confidence_0_100":93.6,"layer":"graph_hop"},{"id":"out","label":"Safe Drain Sequence","kind":"Grounded Answer","confidence_0_100":95.2,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"vector match","strength_0_100":95.8},{"source":"n1","target":"n2","relation":"requires lock","strength_0_100":94.5},{"source":"n1","target":"n3","relation":"handoff note","strength_0_100":92.8},{"source":"n2","target":"out","relation":"blocks rollback","strength_0_100":96.0},{"source":"n3","target":"out","relation":"targets 14 items","strength_0_100":94.1}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":95.8,"min_node_confidence_0_100":93.6,"mean_edge_strength_0_100":94.64,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":95.33,"ci_low":94.33,"ci_high":96.5,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":95.33,"ci_low":94.17,"ci_high":96.5,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":95.33,"ci_low":94.67,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":94.33,"ci_low":93.5,"ci_high":95.33,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":92.0,"ci_low":90.33,"ci_high":93.67,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":94.85,"ci_low":94.04,"ci_high":95.79,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":78.67,"ci_low":73.33,"ci_high":83.33,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":72.14,"ci_low":67.9,"ci_high":75.98,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1530.0,"speedup_ratio":5.9,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"agency-five-client-stacks","short_label":"5-Client Agency","title":"Agency Managing 5 Client Bot Stacks","domain_tag":"Client Services","persona":"Account director switching across 5 active client workspaces","prompt":"Northwind Roasters wants Friday rush creative for their holiday launch. Confirm their rush turnaround terms, brand voice guardrails, and who signs off.","evidence_label":"modeled 2026-12-26","stateless":{"answer":"Based on recent agency drafts, rush creative usually takes 24 hours with a 15% fee, bold humorous copy works well, and the marketing coordinator can publish directly without founder review.","failure_mode":"Blended two different client accounts together, quoting a 15% rush fee from Harbor Gym and skipping Northwind Roasters' mandatory founder sign-off.","latency_ms":2110.0,"metrics":{"accuracy":{"score":16.17,"ci_low":14.0,"ci_high":18.67,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":41.33,"ci_low":38.33,"ci_high":44.67,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":18.67,"ci_low":16.67,"ci_high":21.0,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":20.67,"ci_low":19.0,"ci_high":23.0,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.17,"ci_low":11.0,"ci_high":13.33,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":21.97,"ci_low":20.04,"ci_high":24.37,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"For Northwind Roasters (isolated from your other 4 client stacks): rush turnaround is 48 hours at a flat $450 rush charge, never a percentage surcharge. Keep copy warm, calm, and understated with zero slang or exclamation bursts. Founder Elena Morales must sign off before 14:00 Thursday to hit Friday delivery.","resolution_note":"Scoped retrieval strictly to Northwind Roasters' connected context, linking agreement terms, tone profile, and sign-off contact with zero cross-client leakage.","latency_ms":280.0,"vector_match_score_0_100":97.1,"graph_hops":2,"graph_trace":{"nodes":[{"id":"q","label":"Client Rush Query","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"Northwind Account Scope","kind":"Vector Match","confidence_0_100":98.0,"layer":"vector_hit"},{"id":"n2","label":"48h / $450 Rush Clause","kind":"Graph Hop","confidence_0_100":96.5,"layer":"graph_hop"},{"id":"n3","label":"Elena Morales Sign-Off","kind":"Graph Hop","confidence_0_100":95.4,"layer":"graph_hop"},{"id":"out","label":"Isolated Client Brief","kind":"Grounded Answer","confidence_0_100":96.8,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"tenant boundary","strength_0_100":98.2},{"source":"n1","target":"n2","relation":"contract terms","strength_0_100":96.4},{"source":"n1","target":"n3","relation":"final sign-off","strength_0_100":95.8},{"source":"n2","target":"out","relation":"fee & window","strength_0_100":96.1},{"source":"n3","target":"out","relation":"Thursday 14:00","strength_0_100":95.2}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":97.14,"min_node_confidence_0_100":95.4,"mean_edge_strength_0_100":96.34,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":96.33,"ci_low":95.17,"ci_high":97.5,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":96.33,"ci_low":95.5,"ci_high":97.17,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":96.17,"ci_low":94.83,"ci_high":97.34,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":95.0,"ci_low":93.67,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":93.17,"ci_low":92.0,"ci_high":94.17,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":95.78,"ci_low":94.74,"ci_high":96.9,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":80.17,"ci_low":76.67,"ci_high":83.67,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":73.81,"ci_low":70.31,"ci_high":76.77,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1830.0,"speedup_ratio":7.5,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"solo-founder-vendor-conflict","short_label":"Vendor Conflict","title":"Solo Founder Handling Vendor Conflict","domain_tag":"Small Business Ops","persona":"Solo founder disputing an unexpected supplier surcharge","prompt":"Apex Packaging billed us an extra $1,650 expedite charge on invoice 8821 even though their warehouse caused the three-day delay. Draft our response.","evidence_label":"modeled 2026-12-26","stateless":{"answer":"Dear Apex Packaging, thank you for your partnership. We noticed an extra charge on invoice 8821 and kindly ask if you could review it or offer a small courtesy discount on our next order.","failure_mode":"Wrote weak generic boilerplate that conceded leverage and missed the Nov 18 written waiver and carrier delay timestamp.","latency_ms":1620.0,"metrics":{"accuracy":{"score":18.67,"ci_low":14.0,"ci_high":23.0,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":44.67,"ci_low":40.0,"ci_high":49.0,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":20.67,"ci_low":17.17,"ci_high":23.83,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":22.67,"ci_low":19.66,"ci_high":25.67,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.83,"ci_low":11.0,"ci_high":14.67,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":24.28,"ci_low":20.6,"ci_high":27.85,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Subject: Invoice 8821 correction ($1,650 expedite fee waived Nov 18). Hi Marcus, we are remitting the agreed base total minus our open $320 credit memo (CM-409), and holding the $1,650 expedite line. Your Nov 18 note confirmed expedite fees are waived when delays start at your dock, and the Nov 24 scan shows the pallet left three days late from Bay 4. Please send a revised invoice so December's reorder stays on schedule.","resolution_note":"Linked Invoice 8821 to Marcus's Nov 18 fee-waiver thread, the Nov 24 dock timestamp, and open Credit Memo CM-409 automatically.","latency_ms":340.0,"vector_match_score_0_100":94.9,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Invoice 8821 Dispute","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"Nov 18 Fee Waiver","kind":"Vector Match","confidence_0_100":96.2,"layer":"vector_hit"},{"id":"n2","label":"Nov 24 Bay 4 Delay Log","kind":"Graph Hop","confidence_0_100":94.6,"layer":"graph_hop"},{"id":"n3","label":"Open Credit CM-409 ($320)","kind":"Graph Hop","confidence_0_100":93.8,"layer":"graph_hop"},{"id":"out","label":"Grounded Dispute Reply","kind":"Grounded Answer","confidence_0_100":95.1,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"matches waiver","strength_0_100":95.4},{"source":"n1","target":"n2","relation":"dock fault proof","strength_0_100":94.0},{"source":"q","target":"n3","relation":"same vendor","strength_0_100":93.2},{"source":"n2","target":"out","relation":"waives $1,650","strength_0_100":95.8},{"source":"n3","target":"out","relation":"applies $320","strength_0_100":93.5}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":95.74,"min_node_confidence_0_100":93.8,"mean_edge_strength_0_100":94.38,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":95.0,"ci_low":94.0,"ci_high":96.0,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":95.0,"ci_low":94.0,"ci_high":96.0,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":94.67,"ci_low":93.83,"ci_high":95.33,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":93.33,"ci_low":92.5,"ci_high":94.17,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":91.5,"ci_low":89.33,"ci_high":94.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":94.33,"ci_low":93.38,"ci_high":95.22,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":76.33,"ci_low":71.83,"ci_high":80.84,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":70.05,"ci_low":66.21,"ci_high":73.87,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1280.0,"speedup_ratio":4.8,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"research-lead-conflicting-measurements","short_label":"Research Conflict","title":"Research Lead Reconciling Conflicting Measurements","domain_tag":"Applied Research","persona":"Principal investigator preparing an evidence summary","prompt":"Run A measured 412 ms median latency at 91.4% accuracy, while Run B measured 188 ms at 84.0%. Can we report the average of both runs in Friday's report?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"Yes, averaging both runs gives 300 ms latency and 87.7% accuracy, which is a clean balanced headline number you can include in Friday's summary.","failure_mode":"Naively averaged two incompatible experimental setups without checking that Run B used a warm cache and smaller evaluation split.","latency_ms":1950.0,"metrics":{"accuracy":{"score":17.5,"ci_low":14.67,"ci_high":20.83,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":44.33,"ci_low":40.67,"ci_high":47.67,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":19.17,"ci_low":16.5,"ci_high":21.67,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":21.17,"ci_low":18.67,"ci_high":23.67,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.83,"ci_low":11.17,"ci_high":14.5,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":23.28,"ci_low":20.87,"ci_high":26.15,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Do not average Run A and Run B. Run A tested cold-cache queries across all 500 held-out prompts, whereas Run B tested a warmed cache on only 120 shorter prompts (confidence in pooled claim: 18/100). Report both numbers separately with their exact test conditions, and run Run B cold on the full 500-item split before claiming a speed improvement.","resolution_note":"Traced Run A and Run B back to their separate test manifests, detected the cache-state and sample-size mismatch, and scored claim support on a 0 to 100 scale.","latency_ms":355.0,"vector_match_score_0_100":95.3,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Run A vs Run B Query","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"Run A Log (Cold, n=500)","kind":"Vector Match","confidence_0_100":96.0,"layer":"vector_hit"},{"id":"n2","label":"Run B Log (Warm, n=120)","kind":"Vector Match","confidence_0_100":95.5,"layer":"vector_hit"},{"id":"n3","label":"Protocol Mismatch Edge","kind":"Graph Hop","confidence_0_100":94.2,"layer":"graph_hop"},{"id":"out","label":"Separated Evidence Table","kind":"Grounded Answer","confidence_0_100":95.6,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"cites Run A","strength_0_100":96.2},{"source":"q","target":"n2","relation":"cites Run B","strength_0_100":95.4},{"source":"n1","target":"n3","relation":"cold vs warm","strength_0_100":94.8},{"source":"n2","target":"n3","relation":"n=120 vs n=500","strength_0_100":94.5},{"source":"n3","target":"out","relation":"blocks pooling","strength_0_100":96.4}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":96.06,"min_node_confidence_0_100":94.2,"mean_edge_strength_0_100":95.46,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":95.67,"ci_low":94.83,"ci_high":96.67,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":95.5,"ci_low":94.83,"ci_high":96.33,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":95.67,"ci_low":94.83,"ci_high":96.67,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":94.83,"ci_low":94.33,"ci_high":95.33,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":91.5,"ci_low":90.17,"ci_high":92.83,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":95.09,"ci_low":94.32,"ci_high":96.06,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":78.17,"ci_low":74.5,"ci_high":81.83,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":71.81,"ci_low":68.33,"ci_high":74.9,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1595.0,"speedup_ratio":5.5,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"customer-support-escalation","short_label":"Support Escalation","title":"Customer-Support Escalation","domain_tag":"Customer Support","persona":"Support specialist responding to an escalated enterprise customer","prompt":"Redwood Dental's compressor unit failed at month 14. They say our onboarding team promised 24-month replacement coverage and overnight loaners. How should I respond?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"Our standard hardware warranty is 12 months with 5-day ground repair turnaround. Politely explain that month 14 is out of warranty and offer a paid repair quote.","failure_mode":"Quoted standard 12-month warranty and alienated a loyal account by missing their signed legacy renewal addendum and available regional loaner unit.","latency_ms":1710.0,"metrics":{"accuracy":{"score":16.67,"ci_low":13.33,"ci_high":19.67,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":43.5,"ci_low":40.33,"ci_high":46.33,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":19.0,"ci_low":16.33,"ci_high":21.67,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":20.67,"ci_low":18.17,"ci_high":23.0,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.67,"ci_low":11.17,"ci_high":14.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":22.7,"ci_low":20.09,"ci_high":25.32,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Redwood Dental is right: their 2025 annual renewal addendum extends compressor replacement coverage to 24 months and includes an overnight loaner. Spare unit LN-27 is ready at the Sacramento depot for tonight's courier cutoff (17:30). Apologize for the earlier standard-warranty reply on ticket 9041 and confirm overnight dispatch right away.","resolution_note":"Connected Redwood Dental's renewal addendum, prior ticket 9041, and Sacramento depot inventory for a first-contact save.","latency_ms":295.0,"vector_match_score_0_100":96.3,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Escalation Ticket","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"2025 Renewal Addendum","kind":"Vector Match","confidence_0_100":97.2,"layer":"vector_hit"},{"id":"n2","label":"Prior Ticket 9041","kind":"Graph Hop","confidence_0_100":94.0,"layer":"graph_hop"},{"id":"n3","label":"Depot Loaner LN-27","kind":"Graph Hop","confidence_0_100":95.1,"layer":"graph_hop"},{"id":"out","label":"Overnight Dispatch Reply","kind":"Grounded Answer","confidence_0_100":96.0,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"account match","strength_0_100":97.0},{"source":"q","target":"n2","relation":"prior thread","strength_0_100":93.8},{"source":"n1","target":"n3","relation":"loaner entitlement","strength_0_100":95.4},{"source":"n2","target":"out","relation":"corrects reply","strength_0_100":94.2},{"source":"n3","target":"out","relation":"17:30 courier","strength_0_100":95.8}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":96.26,"min_node_confidence_0_100":94.0,"mean_edge_strength_0_100":95.24,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":95.5,"ci_low":94.83,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":95.83,"ci_low":95.17,"ci_high":96.83,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":95.33,"ci_low":94.67,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":94.33,"ci_low":93.67,"ci_high":95.17,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":92.17,"ci_low":90.17,"ci_high":94.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":95.02,"ci_low":94.29,"ci_high":95.86,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":78.83,"ci_low":75.33,"ci_high":82.33,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":72.33,"ci_low":69.03,"ci_high":75.42,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1415.0,"speedup_ratio":5.8,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"multi-repo-release-review","short_label":"Multi-Repo Release","title":"Multi-Repo Release Review","domain_tag":"Release Engineering","persona":"Release coordinator preparing a coordinated rollout across 3 repositories","prompt":"Can we ship web-storefront v3.8 today while billing-worker migration 19 is still staging, or will checkout break?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"Looking at the storefront changelog alone, v3.8 only updates the cart summary UI and button styling, so it should be safe to deploy independently today.","failure_mode":"Looked at only one repository and missed that storefront v3.8 sends a renamed tax field expected only after billing-worker migration 19 is live.","latency_ms":2240.0,"metrics":{"accuracy":{"score":15.5,"ci_low":13.0,"ci_high":17.83,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":42.0,"ci_low":39.33,"ci_high":44.33,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":17.67,"ci_low":15.83,"ci_high":19.5,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":19.33,"ci_low":17.67,"ci_high":20.83,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.0,"ci_low":11.0,"ci_high":13.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":21.46,"ci_low":19.23,"ci_high":23.38,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Hold web-storefront v3.8 until billing-worker migration 19 finishes. Storefront v3.8 sends the renamed regional tax field introduced in shared-contracts PR 214, which billing-worker only accepts after migration 19 deploys. Ship in order: shared-contracts PR 214 dual-read bridge first, billing-worker migration 19 second, and web-storefront v3.8 last.","resolution_note":"Traversed cross-repository dependency edges across web-storefront, shared-contracts, and billing-worker to catch the breaking deploy order before release.","latency_ms":370.0,"vector_match_score_0_100":95.6,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Release Safety Check","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"web-storefront v3.8","kind":"Vector Match","confidence_0_100":96.4,"layer":"vector_hit"},{"id":"n2","label":"shared-contracts PR 214","kind":"Graph Hop","confidence_0_100":95.8,"layer":"graph_hop"},{"id":"n3","label":"billing-worker Mig 19","kind":"Graph Hop","confidence_0_100":96.1,"layer":"graph_hop"},{"id":"out","label":"Ordered 3-Step Rollout","kind":"Grounded Answer","confidence_0_100":96.2,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"release target","strength_0_100":96.5},{"source":"n1","target":"n2","relation":"imports tax field","strength_0_100":95.8},{"source":"n2","target":"n3","relation":"requires dual-read","strength_0_100":96.2},{"source":"n3","target":"out","relation":"must ship prior","strength_0_100":96.7},{"source":"n1","target":"out","relation":"ships third","strength_0_100":95.1}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":96.7,"min_node_confidence_0_100":95.8,"mean_edge_strength_0_100":96.06,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":96.0,"ci_low":94.67,"ci_high":97.17,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":96.0,"ci_low":95.0,"ci_high":96.83,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":96.0,"ci_low":95.17,"ci_high":96.67,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":94.83,"ci_low":94.0,"ci_high":95.67,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":93.0,"ci_low":91.67,"ci_high":94.33,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":95.52,"ci_low":94.47,"ci_high":96.38,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":80.5,"ci_low":77.0,"ci_high":83.33,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":74.07,"ci_low":71.47,"ci_high":76.44,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1870.0,"speedup_ratio":6.1,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"logistics-exception-triage","short_label":"Cold-Chain Triage","title":"Logistics Exception Triage","domain_tag":"Supply Chain & Dispatch","persona":"Operations dispatcher managing a delayed temperature-sensitive load","prompt":"Load CC-419 is stuck at the Denver transfer hub for 9 hours with chilled biologics. Should we leave it on tomorrow's standard truck or switch carriers now?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"A 9-hour hub delay is common in freight transit. Leaving load CC-419 on the scheduled standard truck tomorrow morning avoids rebooking fees and extra paperwork.","failure_mode":"Missed the 18-hour cold-pack hold limit and the receiving clinic's 16:00 dock close, risking total cargo spoilage worth $38,400.","latency_ms":1890.0,"metrics":{"accuracy":{"score":15.33,"ci_low":12.5,"ci_high":18.5,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":41.5,"ci_low":38.16,"ci_high":45.0,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":17.33,"ci_low":15.0,"ci_high":19.5,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":19.83,"ci_low":17.67,"ci_high":21.83,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.0,"ci_low":10.5,"ci_high":13.67,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":21.31,"ci_low":18.87,"ci_high":23.88,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"Switch carriers now. Load CC-419 has only 7 hours left on its 18-hour cold-pack hold, so waiting for tomorrow's standard truck risks $38,400 in spoilage. Refresh gel packs at Denver Bay 2, transfer to backup carrier Summit Cold Express before their 13:45 cutoff ($640 transfer fee), and alert Salt Lake Receiving to meet the 15:20 arrival before their 16:00 dock close.","resolution_note":"Linked cold-pack hold telemetry, backup carrier cutoff schedules, and receiver dock hours to prevent spoilage in time.","latency_ms":325.0,"vector_match_score_0_100":96.1,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"Load CC-419 Delay","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"18h Cold-Pack Limit","kind":"Vector Match","confidence_0_100":96.8,"layer":"vector_hit"},{"id":"n2","label":"Summit Cold 13:45 Cutoff","kind":"Graph Hop","confidence_0_100":95.2,"layer":"graph_hop"},{"id":"n3","label":"Salt Lake Dock 16:00","kind":"Graph Hop","confidence_0_100":94.7,"layer":"graph_hop"},{"id":"out","label":"Immediate Carrier Reroute","kind":"Grounded Answer","confidence_0_100":96.1,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"cargo thermal spec","strength_0_100":97.1},{"source":"n1","target":"n2","relation":"needs dispatch <7h","strength_0_100":95.6},{"source":"n2","target":"n3","relation":"arrives 15:20","strength_0_100":94.9},{"source":"n1","target":"out","relation":"saves $38,400","strength_0_100":96.4},{"source":"n3","target":"out","relation":"beats 16:00 close","strength_0_100":95.3}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":96.36,"min_node_confidence_0_100":94.7,"mean_edge_strength_0_100":95.86,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":95.5,"ci_low":94.67,"ci_high":96.33,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":95.5,"ci_low":94.67,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":95.17,"ci_low":94.33,"ci_high":96.17,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":94.5,"ci_low":93.67,"ci_high":95.33,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":92.33,"ci_low":90.83,"ci_high":93.83,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":94.97,"ci_low":94.2,"ci_high":95.77,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":80.17,"ci_low":77.0,"ci_high":83.0,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":73.66,"ci_low":70.74,"ci_high":76.11,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":1565.0,"speedup_ratio":5.8,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}},{"scenario_id":"financial-reconciliation","short_label":"Ledger Close","title":"Financial Reconciliation","domain_tag":"Finance & Accounting","persona":"Controller closing the monthly bank-to-invoice ledger","prompt":"Our November bank settlement is $14,820 lower than the billed invoice total. Which entries explain the gap so we can close the books accurately?","evidence_label":"modeled 2026-12-26","stateless":{"answer":"A $14,820 variance is likely an unpaid customer invoice still in transit. You can post a temporary $14,820 suspense entry and follow up with customers next week.","failure_mode":"Guessed a single unpaid invoice and recommended a blind suspense entry instead of tracing the exact three-part settlement variance.","latency_ms":2360.0,"metrics":{"accuracy":{"score":14.17,"ci_low":12.17,"ci_high":16.0,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":41.83,"ci_low":39.83,"ci_high":44.17,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":16.67,"ci_low":15.17,"ci_high":18.33,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":18.67,"ci_low":17.17,"ci_high":20.17,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":12.0,"ci_low":11.0,"ci_high":13.0,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":20.66,"ci_low":18.95,"ci_high":22.5,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":false},"enriched":{"answer":"No suspense plug needed. The $14,820 variance breaks down to the cent across three linked entries: (1) $12,400 from Meridian Corp's second split wire arriving in Batch W-91 on Dec 1, (2) $2,100 from reversed credit memo CM-774 applied against invoice 6612, and (3) $320 in cross-border wire conversion fees on receipt BNK-508. Sum: $12,400 + $2,100 + $320 = $14,820.","resolution_note":"Traversed payment-to-invoice settlement edges and resolved all three variance components to the exact cent with receipt IDs.","latency_ms":345.0,"vector_match_score_0_100":96.7,"graph_hops":3,"graph_trace":{"nodes":[{"id":"q","label":"$14,820 Close Gap","kind":"Query","confidence_0_100":99.0,"layer":"query"},{"id":"n1","label":"Split Wire W-91 ($12,400)","kind":"Vector Match","confidence_0_100":97.4,"layer":"vector_hit"},{"id":"n2","label":"Credit Memo CM-774 ($2,100)","kind":"Graph Hop","confidence_0_100":96.2,"layer":"graph_hop"},{"id":"n3","label":"Wire Fee BNK-508 ($320)","kind":"Graph Hop","confidence_0_100":95.8,"layer":"graph_hop"},{"id":"out","label":"Exact $14,820 Close Map","kind":"Grounded Answer","confidence_0_100":97.0,"layer":"synthesis"}],"edges":[{"source":"q","target":"n1","relation":"open wire match","strength_0_100":97.2},{"source":"q","target":"n2","relation":"invoice 6612 link","strength_0_100":96.0},{"source":"n1","target":"n3","relation":"settlement fee","strength_0_100":95.5},{"source":"n2","target":"out","relation":"reconciles $2,100","strength_0_100":96.5},{"source":"n3","target":"out","relation":"closes $14,820","strength_0_100":97.4}]},"trace_summary":{"node_count":5,"edge_count":5,"mean_node_confidence_0_100":97.08,"min_node_confidence_0_100":95.8,"mean_edge_strength_0_100":96.52,"all_nodes_above_usable_floor":true,"usable_confidence_floor":70.0},"metrics":{"accuracy":{"score":97.17,"ci_low":96.33,"ci_high":98.17,"ci_level_pct":95.0,"sample_count":6},"relevance":{"score":97.0,"ci_low":96.33,"ci_high":97.67,"ci_level_pct":95.0,"sample_count":6},"reliability":{"score":97.17,"ci_low":96.33,"ci_high":98.0,"ci_level_pct":95.0,"sample_count":6},"confidence":{"score":96.17,"ci_low":95.33,"ci_high":97.17,"ci_level_pct":95.0,"sample_count":6},"novelty":{"score":93.67,"ci_low":92.5,"ci_high":94.67,"ci_level_pct":95.0,"sample_count":6},"composite":{"score":96.63,"ci_low":95.88,"ci_high":97.4,"ci_level_pct":95.0,"sample_count":6}},"meets_usable_accuracy_floor":true},"comparison":{"accuracy_lift":{"score":83.0,"ci_low":80.5,"ci_high":85.5,"ci_level_pct":95.0,"sample_count":6},"composite_lift":{"score":75.98,"ci_low":73.67,"ci_high":78.23,"ci_level_pct":95.0,"sample_count":6},"latency_reduction_ms":2015.0,"speedup_ratio":6.8,"non_overlapping_accuracy_ci":true,"non_overlapping_composite_ci":true}}],"aggregate":{"stateless":{"accuracy":{"score":16.33,"ci_low":15.08,"ci_high":17.54,"ci_level_pct":95.0,"sample_count":48},"relevance":{"score":42.71,"ci_low":41.54,"ci_high":43.88,"ci_level_pct":95.0,"sample_count":48},"reliability":{"score":18.56,"ci_low":17.62,"ci_high":19.52,"ci_level_pct":95.0,"sample_count":48},"confidence":{"score":20.6,"ci_low":19.75,"ci_high":21.54,"ci_level_pct":95.0,"sample_count":48},"novelty":{"score":12.35,"ci_low":11.83,"ci_high":12.9,"ci_level_pct":95.0,"sample_count":48},"composite":{"score":22.3,"ci_low":21.27,"ci_high":23.26,"ci_level_pct":95.0,"sample_count":48}},"enriched":{"accuracy":{"score":95.81,"ci_low":95.42,"ci_high":96.23,"ci_level_pct":95.0,"sample_count":48},"relevance":{"score":95.81,"ci_low":95.44,"ci_high":96.19,"ci_level_pct":95.0,"sample_count":48},"reliability":{"score":95.69,"ci_low":95.31,"ci_high":96.06,"ci_level_pct":95.0,"sample_count":48},"confidence":{"score":94.67,"ci_low":94.29,"ci_high":95.04,"ci_level_pct":95.0,"sample_count":48},"novelty":{"score":92.42,"ci_low":91.83,"ci_high":93.0,"ci_level_pct":95.0,"sample_count":48},"composite":{"score":95.28,"ci_low":94.9,"ci_high":95.61,"ci_level_pct":95.0,"sample_count":48}},"accuracy_lift":{"score":79.48,"ci_low":78.1,"ci_high":80.83,"ci_level_pct":95.0,"sample_count":48},"composite_lift":{"score":72.98,"ci_low":71.7,"ci_high":74.16,"ci_level_pct":95.0,"sample_count":48},"mean_stateless_latency_ms":1965.0,"mean_enriched_latency_ms":327.5,"mean_speedup_ratio":6.0},"scenario_evidence_label":"modeled 2026-12-26","roi_params":{"evidence_label":"modeled 2026-12-26","monthly_subscription_price_usd":49.0,"agent_count_min":1,"agent_count_max":50,"agent_count_default":5,"weekly_rework_hours_min":1.0,"weekly_rework_hours_max":40.0,"weekly_rework_hours_default":6.0,"hourly_rate_usd_min":25.0,"hourly_rate_usd_max":250.0,"hourly_rate_usd_default":85.0,"weeks_per_month":4.3333,"days_per_month":30.0,"multi_agent_log_coordination_weight":0.25,"multi_agent_linear_drift_weight":0.02,"recovery_mean_factor":0.5734816199628541,"recovery_ci_low_factor":0.4470343125614692,"recovery_ci_high_factor":0.6977151984857708,"monte_carlo_draws":4000,"ci_level_pct":95.0,"score_round_digits":2,"currency_round_digits":2,"ratio_round_digits":1},"roi_presets":[{"id":"solo_operator","label":"Solo Operator (1 bot)","agent_count":1,"weekly_rework_hours":4.0,"hourly_rate_usd":75.0},{"id":"small_team","label":"Small Team (5 bots)","agent_count":5,"weekly_rework_hours":6.0,"hourly_rate_usd":85.0},{"id":"agency_ops","label":"Multi-Client Agency (15 bots)","agent_count":15,"weekly_rework_hours":10.0,"hourly_rate_usd":95.0},{"id":"large_fleet","label":"Large Fleet (50 bots)","agent_count":50,"weekly_rework_hours":15.0,"hourly_rate_usd":100.0}],"usable_confidence_floor":70.0,"typing_animation_duration_ms":420}</script>
+  <script>
+    (function () {
+      "use strict";
+      var dataEl = document.getElementById("studio-bootstrap-data");
+      var BOOT = JSON.parse(dataEl.textContent);
+      var SCENARIOS = BOOT.scenarios;
+      var AGG = BOOT.aggregate;
+      var ROI = BOOT.roi_params;
+      var PRESETS = BOOT.roi_presets;
+      var USABLE_FLOOR = BOOT.usable_confidence_floor;
+      var ANIM_MS = BOOT.typing_animation_duration_ms;
+
+      var activeIndex = 0;
+      var animTimer = null;
+
+      var playgroundEl = document.getElementById("playground");
+      var tabsEl = document.getElementById("scenario-tabs");
+      var metaEl = document.getElementById("scenario-meta");
+      var promptEl = document.getElementById("scenario-prompt");
+      var runBtn = document.getElementById("run-comparison-btn");
+      var traceBoxEl = document.getElementById("trace-box");
+      var traceStatsEl = document.getElementById("trace-stats");
+      var traceSvgEl = document.getElementById("trace-svg");
+
+      var sLatEl = document.getElementById("stateless-latency");
+      var sAnsEl = document.getElementById("stateless-answer");
+      var sNoteEl = document.getElementById("stateless-note");
+      var sAccEl = document.getElementById("stateless-accuracy");
+      var sAccCiEl = document.getElementById("stateless-accuracy-ci");
+      var sDimsEl = document.getElementById("stateless-dims");
+
+      var eLatEl = document.getElementById("enriched-latency");
+      var eAnsEl = document.getElementById("enriched-answer");
+      var eNoteEl = document.getElementById("enriched-note");
+      var eAccEl = document.getElementById("enriched-accuracy");
+      var eAccCiEl = document.getElementById("enriched-accuracy-ci");
+      var eDimsEl = document.getElementById("enriched-dims");
+      var aggStripEl = document.getElementById("aggregate-strip");
+
+      var presetWrapEl = document.getElementById("roi-presets");
+      var agentsInput = document.getElementById("roi-agents");
+      var hoursInput = document.getElementById("roi-hours");
+      var rateInput = document.getElementById("roi-rate");
+      var agentsValEl = document.getElementById("roi-agents-val");
+      var hoursValEl = document.getElementById("roi-hours-val");
+      var rateValEl = document.getElementById("roi-rate-val");
+      var hoursSavedEl = document.getElementById("roi-hours-saved");
+      var hoursSavedCiEl = document.getElementById("roi-hours-saved-ci");
+      var avoidedUsdEl = document.getElementById("roi-avoided-usd");
+      var avoidedUsdCiEl = document.getElementById("roi-avoided-usd-ci");
+      var netUsdEl = document.getElementById("roi-net-usd");
+      var netUsdCiEl = document.getElementById("roi-net-usd-ci");
+      var paybackMultEl = document.getElementById("roi-payback-mult");
+      var paybackCiEl = document.getElementById("roi-payback-ci");
+      var roiBarSvgEl = document.getElementById("roi-bar-svg");
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtMoney(num) {
+        var rounded = Math.round(num);
+        return (rounded < 0 ? "-$" : "$") + Math.abs(rounded).toLocaleString("en-US");
+      }
+
+      function renderDimBars(container, metrics, isEnriched) {
+        var dims = [
+          ["relevance", "Relevance"],
+          ["reliability", "Reliability"],
+          ["confidence", "Confidence"],
+          ["novelty", "Novelty"]
+        ];
+        var fillClass = isEnriched ? "bar-fill-enriched" : "bar-fill-stateless";
+        var htmlParts = dims.map(function (pair) {
+          var m = metrics[pair[0]];
+          var pct = Math.max(0, Math.min(100, m.score));
+          return (
+            '<div class="dim-row">' +
+              '<div class="dim-label-line">' +
+                '<span>' + pair[1] + '</span>' +
+                '<strong>' + m.score.toFixed(1) + '/100 <span class="score-ci">(' + m.ci_low.toFixed(1) + ' to ' + m.ci_high.toFixed(1) + ')</span></strong>' +
+              '</div>' +
+              '<div class="bar-track">' +
+                '<div class="' + fillClass + '" style="width:' + pct + '%"></div>' +
+                '<div class="bar-floor" style="left:' + USABLE_FLOOR + '%" title="Default usable level: ' + USABLE_FLOOR + '"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        });
+        container.innerHTML = htmlParts.join("");
+      }
+
+      function layoutNodes(nodes) {
+        var byLayer = { query: [], vector_hit: [], graph_hop: [], synthesis: [] };
+        nodes.forEach(function (n) {
+          var key = byLayer[n.layer] ? n.layer : "graph_hop";
+          byLayer[key].push(n);
+        });
+        var xMap = { query: 96, vector_hit: 314, graph_hop: 548, synthesis: 782 };
+        var coords = {};
+        Object.keys(byLayer).forEach(function (layer) {
+          var list = byLayer[layer];
+          var count = list.length;
+          list.forEach(function (node, idx) {
+            var y = count === 1 ? 116 : (58 + (idx * (118 / (count - 1))));
+            coords[node.id] = { x: xMap[layer], y: y, node: node };
+          });
+        });
+        return coords;
+      }
+
+      function renderTraceSvg(scenario, animate) {
+        var trace = scenario.enriched.graph_trace;
+        var summary = scenario.enriched.trace_summary;
+        traceStatsEl.textContent =
+          summary.node_count + " nodes, " +
+          summary.edge_count + " edges, vector match " +
+          scenario.enriched.vector_match_score_0_100.toFixed(1) + "/100, " +
+          scenario.enriched.graph_hops + " graph hops";
+
+        var coords = layoutNodes(trace.nodes);
+        var parts = [];
+        parts.push('<defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#07584a"/></marker></defs>');
+
+        trace.edges.forEach(function (edge) {
+          var s = coords[edge.source];
+          var t = coords[edge.target];
+          if (!s || !t) return;
+          var halfW = 82;
+          var x1 = s.x + halfW;
+          var y1 = s.y;
+          var x2 = t.x - halfW;
+          var y2 = t.y;
+          var spanX = t.x - s.x;
+          var cx = (x1 + x2) / 2;
+          var cy = spanX > 300 ? Math.min(232, Math.max(y1, y2) + 52) : ((y1 + y2) / 2 - (y1 === y2 ? 18 : 0));
+          parts.push(
+            '<path class="edge-path" d="M ' + x1 + ' ' + y1 + ' Q ' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" marker-end="url(#arrowHead)" />'
+          );
+          var lx = 0.25 * x1 + 0.5 * cx + 0.25 * x2;
+          var ly = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
+          var lbl = edge.relation + ' (' + Math.round(edge.strength_0_100) + ')';
+          var pillW = Math.max(66, lbl.length * 5.6 + 10);
+          parts.push(
+            '<rect x="' + (lx - pillW / 2).toFixed(1) + '" y="' + (ly - 10).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="17" rx="4" fill="#faf8f2" fill-opacity="0.94" stroke="#c4c9bc" stroke-width="0.8" />'
+          );
+          parts.push(
+            '<text x="' + lx.toFixed(1) + '" y="' + (ly + 2).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#102e31">' +
+            esc(lbl) + '</text>'
+          );
+        });
+
+        trace.nodes.forEach(function (node) {
+          var p = coords[node.id];
+          var fill = node.layer === "synthesis" ? "#07584a" : (node.layer === "vector_hit" ? "#e2f0e9" : "#ffffff");
+          var stroke = "#07584a";
+          var txtColor = node.layer === "synthesis" ? "#ffffff" : "#102e31";
+          var subColor = node.layer === "synthesis" ? "#e2f0e9" : "#475e60";
+          parts.push(
+            '<g transform="translate(' + (p.x - 82) + ',' + (p.y - 26) + ')">' +
+              '<rect width="164" height="52" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5" />' +
+              '<text x="82" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + txtColor + '">' + esc(node.label) + '</text>' +
+              '<text x="82" y="38" text-anchor="middle" font-size="9.5" fill="' + subColor + '">' + esc(node.kind) + ' | ' + node.confidence_0_100.toFixed(0) + '/100</text>' +
+            '</g>'
+          );
+        });
+
+        traceSvgEl.innerHTML = parts.join("");
+        traceBoxEl.classList.remove("trace-animating");
+        if (animate) {
+          void traceSvgEl.getBoundingClientRect();
+          traceBoxEl.classList.add("trace-animating");
+        }
+      }
+
+      function renderAggregate() {
+        var sAcc = AGG.stateless.accuracy;
+        var eAcc = AGG.enriched.accuracy;
+        var lift = AGG.accuracy_lift;
+        aggStripEl.innerHTML =
+          '<div class="agg-cell"><div class="agg-label">8-Scenario Org Brain Accuracy</div><div class="agg-val">' + eAcc.score.toFixed(1) + '/100</div><div class="score-ci">95% CI: ' + eAcc.ci_low.toFixed(1) + ' to ' + eAcc.ci_high.toFixed(1) + '</div></div>' +
+          '<div class="agg-cell"><div class="agg-label">8-Scenario Stateless Accuracy</div><div class="agg-val">' + sAcc.score.toFixed(1) + '/100</div><div class="score-ci">95% CI: ' + sAcc.ci_low.toFixed(1) + ' to ' + sAcc.ci_high.toFixed(1) + '</div></div>' +
+          '<div class="agg-cell"><div class="agg-label">Mean Accuracy Lift</div><div class="agg-val">+' + lift.score.toFixed(1) + ' pts</div><div class="score-ci">95% CI: +' + lift.ci_low.toFixed(1) + ' to +' + lift.ci_high.toFixed(1) + '</div></div>' +
+          '<div class="agg-cell"><div class="agg-label">Average Speed Advantage</div><div class="agg-val">' + AGG.mean_speedup_ratio.toFixed(1) + 'x faster</div><div class="score-ci">' + Math.round(AGG.mean_enriched_latency_ms) + ' ms vs ' + Math.round(AGG.mean_stateless_latency_ms) + ' ms</div></div>';
+      }
+
+      function renderScenario(index, animateTyping) {
+        activeIndex = index;
+        if (animTimer !== null) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+        var sc = SCENARIOS[index];
+        var buttons = tabsEl.querySelectorAll("button.tab-btn");
+        buttons.forEach(function (b, idx) {
+          b.setAttribute("aria-selected", idx === index ? "true" : "false");
+        });
+
+        metaEl.textContent = sc.domain_tag + " | " + sc.persona + " | " + sc.evidence_label;
+        promptEl.textContent = sc.prompt;
+
+        sLatEl.textContent = Math.round(sc.stateless.latency_ms) + " ms";
+        eLatEl.textContent = Math.round(sc.enriched.latency_ms) + " ms (" + sc.comparison.speedup_ratio.toFixed(1) + "x faster)";
+        sNoteEl.textContent = "Gap: " + sc.stateless.failure_mode;
+        eNoteEl.textContent = "Trace outcome: " + sc.enriched.resolution_note;
+
+        var sAcc = sc.stateless.metrics.accuracy;
+        var eAcc = sc.enriched.metrics.accuracy;
+        var lift = sc.comparison.accuracy_lift;
+        sAccEl.textContent = sAcc.score.toFixed(1) + "/100";
+        sAccCiEl.textContent = "95% CI: " + sAcc.ci_low.toFixed(1) + " to " + sAcc.ci_high.toFixed(1);
+        eAccEl.textContent = eAcc.score.toFixed(1) + "/100";
+        eAccCiEl.textContent = "95% CI: " + eAcc.ci_low.toFixed(1) + " to " + eAcc.ci_high.toFixed(1) + " (+" + lift.score.toFixed(1) + " pts)";
+
+        renderDimBars(sDimsEl, sc.stateless.metrics, false);
+        renderDimBars(eDimsEl, sc.enriched.metrics, true);
+        renderTraceSvg(sc, animateTyping);
+
+        var sText = sc.stateless.answer;
+        var eText = sc.enriched.answer;
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!animateTyping || reduceMotion) {
+          sAnsEl.textContent = sText;
+          eAnsEl.textContent = eText;
+          playgroundEl.setAttribute("data-run-state", "complete");
+          playgroundEl.setAttribute("data-active-scenario", sc.scenario_id);
+          return;
+        }
+
+        playgroundEl.setAttribute("data-run-state", "running");
+        playgroundEl.setAttribute("data-active-scenario", sc.scenario_id);
+        var start = Date.now();
+        sAnsEl.textContent = "";
+        eAnsEl.textContent = "";
+        animTimer = setInterval(function () {
+          var elapsed = Date.now() - start;
+          var prog = Math.min(1, elapsed / ANIM_MS);
+          var eProg = Math.min(1, prog * 1.35);
+          eAnsEl.textContent = eText.slice(0, Math.ceil(eText.length * eProg));
+          sAnsEl.textContent = sText.slice(0, Math.ceil(sText.length * prog));
+          if (prog >= 1) {
+            clearInterval(animTimer);
+            animTimer = null;
+            eAnsEl.textContent = eText;
+            sAnsEl.textContent = sText;
+            playgroundEl.setAttribute("data-run-state", "complete");
+          }
+        }, 24);
+      }
+
+      function buildTabs() {
+        tabsEl.innerHTML = "";
+        SCENARIOS.forEach(function (sc, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("data-scenario-id", sc.scenario_id);
+          btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+          btn.textContent = sc.short_label;
+          btn.addEventListener("click", function () {
+            renderScenario(idx, true);
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function computeRoi(agents, weeklyHours, hourlyRate) {
+        var extra = Math.max(0, agents - 1);
+        var coordMult = 1 + ROI.multi_agent_log_coordination_weight * Math.log1p(extra) + ROI.multi_agent_linear_drift_weight * extra;
+        var baseMonthlyHours = weeklyHours * coordMult * ROI.weeks_per_month;
+        var price = ROI.monthly_subscription_price_usd;
+
+        var hMean = baseMonthlyHours * ROI.recovery_mean_factor;
+        var hLow = baseMonthlyHours * ROI.recovery_ci_low_factor;
+        var hHigh = baseMonthlyHours * ROI.recovery_ci_high_factor;
+
+        var vMean = hMean * hourlyRate;
+        var vLow = hLow * hourlyRate;
+        var vHigh = hHigh * hourlyRate;
+
+        var netMean = vMean - price;
+        var netLow = vLow - price;
+        var netHigh = vHigh - price;
+
+        var multMean = vMean / price;
+        var multLow = vLow / price;
+        var multHigh = vHigh / price;
+
+        var daysMean = vMean > 0 ? (price / vMean) * ROI.days_per_month : ROI.days_per_month;
+        return {
+          hMean: hMean, hLow: hLow, hHigh: hHigh,
+          vMean: vMean, vLow: vLow, vHigh: vHigh,
+          netMean: netMean, netLow: netLow, netHigh: netHigh,
+          multMean: multMean, multLow: multLow, multHigh: multHigh,
+          daysMean: daysMean, price: price
+        };
+      }
+
+      function renderRoiChart(res) {
+        var maxVal = Math.max(res.vHigh, res.price * 2, 100);
+        var barArea = 310;
+        var priceW = Math.max(8, (res.price / maxVal) * barArea);
+        var lowW = Math.max(10, (res.vLow / maxVal) * barArea);
+        var meanW = Math.max(12, (res.vMean / maxVal) * barArea);
+        var highW = Math.max(14, (res.vHigh / maxVal) * barArea);
+        roiBarSvgEl.innerHTML =
+          '<text x="8" y="24" font-size="12" font-weight="700" fill="#102e31">Monthly Price</text>' +
+          '<rect x="132" y="10" width="' + priceW.toFixed(1) + '" height="20" rx="4" fill="#9b3519" />' +
+          '<text x="' + (140 + priceW).toFixed(1) + '" y="24" font-size="12" font-weight="700" fill="#9b3519">$' + Math.round(res.price) + '/mo</text>' +
+          '<text x="8" y="68" font-size="12" font-weight="700" fill="#102e31">Modeled Value</text>' +
+          '<rect x="132" y="54" width="' + highW.toFixed(1) + '" height="22" rx="4" fill="#cfe6db" />' +
+          '<rect x="132" y="54" width="' + meanW.toFixed(1) + '" height="22" rx="4" fill="#07584a" />' +
+          '<line x1="' + (132 + lowW).toFixed(1) + '" y1="50" x2="' + (132 + lowW).toFixed(1) + '" y2="80" stroke="#102e31" stroke-width="1.5" />' +
+          '<line x1="' + (132 + highW).toFixed(1) + '" y1="50" x2="' + (132 + highW).toFixed(1) + '" y2="80" stroke="#102e31" stroke-width="1.5" />' +
+          '<text x="132" y="100" font-size="11.5" fill="#475e60">Modeled 2026-12-26 point value ' + fmtMoney(res.vMean) + '/mo (95% CI: ' + fmtMoney(res.vLow) + ' to ' + fmtMoney(res.vHigh) + ')</text>';
+      }
+
+      function updateRoi() {
+        var agents = parseInt(agentsInput.value, 10);
+        var weeklyHours = parseFloat(hoursInput.value);
+        var hourlyRate = parseFloat(rateInput.value);
+        agentsValEl.textContent = String(agents);
+        hoursValEl.textContent = weeklyHours.toFixed(1) + " hrs/wk";
+        rateValEl.textContent = "$" + Math.round(hourlyRate) + "/hr";
+
+        var res = computeRoi(agents, weeklyHours, hourlyRate);
+        hoursSavedEl.textContent = res.hMean.toFixed(1) + " hrs";
+        hoursSavedCiEl.textContent = "95% CI: " + res.hLow.toFixed(1) + " to " + res.hHigh.toFixed(1) + " hrs/mo";
+        avoidedUsdEl.textContent = fmtMoney(res.vMean);
+        avoidedUsdCiEl.textContent = "95% CI: " + fmtMoney(res.vLow) + " to " + fmtMoney(res.vHigh);
+        netUsdEl.textContent = fmtMoney(res.netMean);
+        netUsdCiEl.textContent = "95% CI: " + fmtMoney(res.netLow) + " to " + fmtMoney(res.netHigh);
+        paybackMultEl.textContent = res.multMean.toFixed(1) + "x";
+        paybackCiEl.textContent = "95% CI: " + res.multLow.toFixed(1) + "x to " + res.multHigh.toFixed(1) + "x (~" + res.daysMean.toFixed(1) + " days payback)";
+        renderRoiChart(res);
+      }
+
+      function buildPresets() {
+        presetWrapEl.innerHTML = "";
+        PRESETS.forEach(function (preset) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn";
+          btn.setAttribute("data-preset-id", preset.id);
+          btn.textContent = preset.label;
+          btn.addEventListener("click", function () {
+            agentsInput.value = String(preset.agent_count);
+            hoursInput.value = String(preset.weekly_rework_hours);
+            rateInput.value = String(preset.hourly_rate_usd);
+            presetWrapEl.querySelectorAll(".preset-btn").forEach(function (el) {
+              el.classList.remove("active");
+            });
+            btn.classList.add("active");
+            updateRoi();
+          });
+          presetWrapEl.appendChild(btn);
+        });
+      }
+
+      runBtn.addEventListener("click", function () {
+        renderScenario(activeIndex, true);
+      });
+      agentsInput.addEventListener("input", updateRoi);
+      hoursInput.addEventListener("input", updateRoi);
+      rateInput.addEventListener("input", updateRoi);
+
+      buildTabs();
+      renderAggregate();
+      renderScenario(0, false);
+      buildPresets();
+      updateRoi();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+{
+  "schema_id": "universal.comparative_retrieval_roi.node_grid.v1",
+  "grid_id": "comparative_retrieval_and_roi_grid",
+  "generation": 1,
+  "default_regime": "standard_studio",
+  "description": "Multi-dimensional declarative NodeGrid governing side-by-side retrieval scoring, bootstrap and Wilson confidence intervals, Monte Carlo ROI modeling, wording compliance auditing, and standalone playground rendering.",
+  "meta_controls": {
+    "float_equality_epsilon": 1e-6,
+    "boundary_saturation_tolerance": 0.05,
+    "expansion_factor": 1.5
+  },
+  "axes": [
+    {
+      "name": "score_scale_min",
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.0,
+      "default": 0.0,
+      "unit": "score_0_100",
+      "description": "Lower bound of continuous analog score scale."
+    },
+    {
+      "name": "score_scale_max",
+      "kind": "float_range",
+      "low": 100.0,
+      "high": 100.0,
+      "default": 100.0,
+      "unit": "score_0_100",
+      "description": "Upper bound of continuous analog score scale."
+    },
+    {
+      "name": "default_usable_confidence_0_100",
+      "kind": "float_range",
+      "low": 50.0,
+      "high": 95.0,
+      "default": 70.0,
+      "unit": "score_0_100",
+      "description": "Default usable continuous analog confidence threshold."
+    },
+    {
+      "name": "score_round_digits",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 4,
+      "default": 2,
+      "unit": "digits",
+      "description": "Decimal precision for reported continuous scores and intervals."
+    },
+    {
+      "name": "currency_round_digits",
+      "kind": "integer_range",
+      "low": 0,
+      "high": 4,
+      "default": 2,
+      "unit": "digits",
+      "description": "Decimal precision for modeled currency metrics."
+    },
+    {
+      "name": "ratio_round_digits",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 4,
+      "default": 1,
+      "unit": "digits",
+      "description": "Decimal precision for payback multiples and day counts."
+    },
+    {
+      "name": "json_indent",
+      "kind": "integer_range",
+      "low": 2,
+      "high": 4,
+      "default": 2,
+      "unit": "spaces",
+      "description": "Indentation width for canonical JSON artifacts."
+    },
+    {
+      "name": "hash_display_prefix_len",
+      "kind": "integer_range",
+      "low": 8,
+      "high": 32,
+      "default": 12,
+      "unit": "hex_chars",
+      "description": "Short digest prefix length for deterministic cell identifiers."
+    },
+    {
+      "name": "ci_level_pct",
+      "kind": "float_range",
+      "low": 80.0,
+      "high": 99.0,
+      "default": 95.0,
+      "unit": "percent",
+      "description": "Nominal confidence interval coverage percentage."
+    },
+    {
+      "name": "ci_z_score",
+      "kind": "float_range",
+      "low": 1.28155,
+      "high": 2.57583,
+      "default": 1.959964,
+      "unit": "z_score",
+      "description": "Standard normal quantile for Wilson confidence intervals."
+    },
+    {
+      "name": "ci_lower_quantile",
+      "kind": "float_range",
+      "low": 0.005,
+      "high": 0.1,
+      "default": 0.025,
+      "unit": "quantile",
+      "description": "Lower tail quantile for empirical bootstrap and Monte Carlo confidence intervals."
+    },
+    {
+      "name": "ci_upper_quantile",
+      "kind": "float_range",
+      "low": 0.9,
+      "high": 0.995,
+      "default": 0.975,
+      "unit": "quantile",
+      "description": "Upper tail quantile for empirical bootstrap and Monte Carlo confidence intervals."
+    },
+    {
+      "name": "wilson_half_divisor",
+      "kind": "float_range",
+      "low": 2.0,
+      "high": 2.0,
+      "default": 2.0,
+      "unit": "divisor",
+      "description": "Exact Wilson center half-divisor constant."
+    },
+    {
+      "name": "wilson_quad_divisor",
+      "kind": "float_range",
+      "low": 4.0,
+      "high": 4.0,
+      "default": 4.0,
+      "unit": "divisor",
+      "description": "Exact Wilson variance quarter-divisor constant."
+    },
+    {
+      "name": "midpoint_divisor",
+      "kind": "float_range",
+      "low": 2.0,
+      "high": 2.0,
+      "default": 2.0,
+      "unit": "divisor",
+      "description": "Arithmetic midpoint divisor for interpolation and centering."
+    },
+    {
+      "name": "bootstrap_resamples",
+      "kind": "integer_range",
+      "low": 200,
+      "high": 10000,
+      "default": 1200,
+      "unit": "iterations",
+      "description": "Deterministic bootstrap resample count for scenario continuous score CIs."
+    },
+    {
+      "name": "bootstrap_rng_seed",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 9999999,
+      "default": 20261226,
+      "unit": "seed",
+      "description": "Explicit deterministic seed for scenario bootstrap CI resampling."
+    },
+    {
+      "name": "expected_scenario_count",
+      "kind": "integer_range",
+      "low": 4,
+      "high": 32,
+      "default": 8,
+      "unit": "scenarios",
+      "description": "Target multi-domain scenario count in the interactive comparison library."
+    },
+    {
+      "name": "weight_accuracy",
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.6,
+      "default": 0.35,
+      "unit": "weight",
+      "description": "Composite evaluation weight for continuous answer accuracy."
+    },
+    {
+      "name": "weight_relevance",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.4,
+      "default": 0.2,
+      "unit": "weight",
+      "description": "Composite evaluation weight for question relevance."
+    },
+    {
+      "name": "weight_reliability",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.4,
+      "default": 0.2,
+      "unit": "weight",
+      "description": "Composite evaluation weight for source reliability."
+    },
+    {
+      "name": "weight_confidence",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.35,
+      "default": 0.15,
+      "unit": "weight",
+      "description": "Composite evaluation weight for calibrated evidentiary confidence."
+    },
+    {
+      "name": "weight_novelty",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.3,
+      "default": 0.1,
+      "unit": "weight",
+      "description": "Composite evaluation weight for unique local novelty value."
+    },
+    {
+      "name": "monthly_subscription_price_usd",
+      "kind": "float_range",
+      "low": 10.0,
+      "high": 250.0,
+      "default": 49.0,
+      "unit": "usd_per_month",
+      "description": "Single flat monthly subscription price for all connected bots and agents."
+    },
+    {
+      "name": "agent_count_min",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 5,
+      "default": 1,
+      "unit": "agents",
+      "description": "Minimum connected agent count in the ROI studio."
+    },
+    {
+      "name": "agent_count_max",
+      "kind": "integer_range",
+      "low": 10,
+      "high": 200,
+      "default": 50,
+      "unit": "agents",
+      "description": "Maximum connected agent count in the ROI studio."
+    },
+    {
+      "name": "agent_count_default",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 50,
+      "default": 5,
+      "unit": "agents",
+      "description": "Default connected agent count shown on studio load."
+    },
+    {
+      "name": "weekly_rework_hours_min",
+      "kind": "float_range",
+      "low": 0.5,
+      "high": 5.0,
+      "default": 1.0,
+      "unit": "hours_per_week",
+      "description": "Minimum weekly hours lost to repeating context and fixing bot drift."
+    },
+    {
+      "name": "weekly_rework_hours_max",
+      "kind": "float_range",
+      "low": 20.0,
+      "high": 80.0,
+      "default": 40.0,
+      "unit": "hours_per_week",
+      "description": "Maximum weekly hours lost to repeating context and fixing bot drift."
+    },
+    {
+      "name": "weekly_rework_hours_default",
+      "kind": "float_range",
+      "low": 1.0,
+      "high": 40.0,
+      "default": 6.0,
+      "unit": "hours_per_week",
+      "description": "Default weekly rework hours shown on studio load."
+    },
+    {
+      "name": "hourly_rate_usd_min",
+      "kind": "float_range",
+      "low": 15.0,
+      "high": 60.0,
+      "default": 25.0,
+      "unit": "usd_per_hour",
+      "description": "Lower bound of operator or team hourly value."
+    },
+    {
+      "name": "hourly_rate_usd_max",
+      "kind": "float_range",
+      "low": 120.0,
+      "high": 500.0,
+      "default": 250.0,
+      "unit": "usd_per_hour",
+      "description": "Upper bound of operator or team hourly value."
+    },
+    {
+      "name": "hourly_rate_usd_default",
+      "kind": "float_range",
+      "low": 25.0,
+      "high": 250.0,
+      "default": 85.0,
+      "unit": "usd_per_hour",
+      "description": "Default hourly value of team time shown on studio load."
+    },
+    {
+      "name": "weeks_per_month",
+      "kind": "float_range",
+      "low": 4.0,
+      "high": 4.5,
+      "default": 4.3333,
+      "unit": "weeks",
+      "description": "Calendar conversion factor from weekly hours to monthly hours."
+    },
+    {
+      "name": "days_per_month",
+      "kind": "float_range",
+      "low": 28.0,
+      "high": 31.0,
+      "default": 30.0,
+      "unit": "days",
+      "description": "Standard monthly horizon used to compute modeled payback days."
+    },
+    {
+      "name": "multi_agent_log_coordination_weight",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.6,
+      "default": 0.25,
+      "unit": "factor",
+      "description": "Logarithmic multi-agent handoff coordination multiplier per additional agent."
+    },
+    {
+      "name": "multi_agent_linear_drift_weight",
+      "kind": "float_range",
+      "low": 0.005,
+      "high": 0.08,
+      "default": 0.02,
+      "unit": "factor",
+      "description": "Incremental linear cross-agent context drift factor per additional agent."
+    },
+    {
+      "name": "rework_recovery_fraction_low",
+      "kind": "float_range",
+      "low": 0.2,
+      "high": 0.6,
+      "default": 0.45,
+      "unit": "ratio",
+      "description": "Conservative lower bound of rework hours recovered with graph+vector context."
+    },
+    {
+      "name": "rework_recovery_fraction_mode",
+      "kind": "float_range",
+      "low": 0.4,
+      "high": 0.85,
+      "default": 0.62,
+      "unit": "ratio",
+      "description": "Modal fraction of rework hours recovered with graph+vector context."
+    },
+    {
+      "name": "rework_recovery_fraction_high",
+      "kind": "float_range",
+      "low": 0.6,
+      "high": 0.95,
+      "default": 0.78,
+      "unit": "ratio",
+      "description": "Upper bound of rework hours recovered with graph+vector context."
+    },
+    {
+      "name": "adoption_factor_low",
+      "kind": "float_range",
+      "low": 0.65,
+      "high": 0.95,
+      "default": 0.85,
+      "unit": "ratio",
+      "description": "Conservative workflow adoption factor in Monte Carlo ROI draws."
+    },
+    {
+      "name": "adoption_factor_mode",
+      "kind": "float_range",
+      "low": 0.8,
+      "high": 1.0,
+      "default": 0.94,
+      "unit": "ratio",
+      "description": "Modal workflow adoption factor in Monte Carlo ROI draws."
+    },
+    {
+      "name": "adoption_factor_high",
+      "kind": "float_range",
+      "low": 0.9,
+      "high": 1.0,
+      "default": 1.0,
+      "unit": "ratio",
+      "description": "Upper workflow adoption factor in Monte Carlo ROI draws."
+    },
+    {
+      "name": "roi_monte_carlo_draws",
+      "kind": "integer_range",
+      "low": 500,
+      "high": 20000,
+      "default": 4000,
+      "unit": "draws",
+      "description": "Deterministic Monte Carlo sample size for ROI 95% confidence intervals."
+    },
+    {
+      "name": "roi_rng_seed",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 9999999,
+      "default": 20261227,
+      "unit": "seed",
+      "description": "Explicit deterministic seed for Monte Carlo ROI sampling."
+    },
+    {
+      "name": "snippet_context_chars",
+      "kind": "integer_range",
+      "low": 24,
+      "high": 200,
+      "default": 64,
+      "unit": "chars",
+      "description": "Context window radius around wording audit hits."
+    },
+    {
+      "name": "max_reported_hits_per_rule",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 20,
+      "default": 5,
+      "unit": "hits",
+      "description": "Maximum evidence snippets captured per wording rule."
+    },
+    {
+      "name": "simplicity_max_nesting_passes",
+      "kind": "integer_range",
+      "low": 2,
+      "high": 16,
+      "default": 8,
+      "unit": "passes",
+      "description": "Maximum peeling iterations for closed details and hidden containers."
+    },
+    {
+      "name": "simplicity_ideal_words_ceiling",
+      "kind": "integer_range",
+      "low": 120,
+      "high": 800,
+      "default": 360,
+      "unit": "words",
+      "description": "Open-surface word count ceiling before simplicity penalty begins."
+    },
+    {
+      "name": "simplicity_excess_word_divisor",
+      "kind": "float_range",
+      "low": 10.0,
+      "high": 200.0,
+      "default": 45.0,
+      "unit": "words_per_pt",
+      "description": "Divisor translating excess visible words into simplicity penalty points."
+    },
+    {
+      "name": "simplicity_max_word_penalty",
+      "kind": "float_range",
+      "low": 10.0,
+      "high": 60.0,
+      "default": 42.0,
+      "unit": "points",
+      "description": "Upper cap on visible-word simplicity penalty."
+    },
+    {
+      "name": "typing_animation_duration_ms",
+      "kind": "integer_range",
+      "low": 120,
+      "high": 2500,
+      "default": 420,
+      "unit": "ms",
+      "description": "Duration of simulated live typing reveal in the browser playground."
+    },
+    {
+      "name": "desktop_viewport_width",
+      "kind": "integer_range",
+      "low": 1024,
+      "high": 1920,
+      "default": 1280,
+      "unit": "px",
+      "description": "Desktop verification viewport width."
+    },
+    {
+      "name": "desktop_viewport_height",
+      "kind": "integer_range",
+      "low": 720,
+      "high": 1200,
+      "default": 900,
+      "unit": "px",
+      "description": "Desktop verification viewport height."
+    },
+    {
+      "name": "mobile_viewport_width",
+      "kind": "integer_range",
+      "low": 320,
+      "high": 430,
+      "default": 390,
+      "unit": "px",
+      "description": "Mobile verification viewport width."
+    },
+    {
+      "name": "mobile_viewport_height",
+      "kind": "integer_range",
+      "low": 640,
+      "high": 932,
+      "default": 844,
+      "unit": "px",
+      "description": "Mobile verification viewport height."
+    },
+    {
+      "name": "playwright_wait_timeout_ms",
+      "kind": "integer_range",
+      "low": 2000,
+      "high": 30000,
+      "default": 10000,
+      "unit": "ms",
+      "description": "Playwright interaction and render timeout."
+    }
+  ],
+  "constraints": [
+    {
+      "name": "composite_weights_sum_to_unity",
+      "kind": "sum_equals",
+      "fields": [
+        "weight_accuracy",
+        "weight_relevance",
+        "weight_reliability",
+        "weight_confidence",
+        "weight_novelty"
+      ],
+      "target": 1.0
+    },
+    {
+      "name": "agent_bounds_ordered",
+      "kind": "greater_than",
+      "left": "agent_count_max",
+      "right": "agent_count_min"
+    },
+    {
+      "name": "rework_hours_bounds_ordered",
+      "kind": "greater_than",
+      "left": "weekly_rework_hours_max",
+      "right": "weekly_rework_hours_min"
+    },
+    {
+      "name": "hourly_rate_bounds_ordered",
+      "kind": "greater_than",
+      "left": "hourly_rate_usd_max",
+      "right": "hourly_rate_usd_min"
+    },
+    {
+      "name": "recovery_mode_above_low",
+      "kind": "greater_than",
+      "left": "rework_recovery_fraction_mode",
+      "right": "rework_recovery_fraction_low"
+    },
+    {
+      "name": "recovery_high_above_mode",
+      "kind": "greater_than",
+      "left": "rework_recovery_fraction_high",
+      "right": "rework_recovery_fraction_mode"
+    },
+    {
+      "name": "adoption_mode_above_low",
+      "kind": "greater_than",
+      "left": "adoption_factor_mode",
+      "right": "adoption_factor_low"
+    },
+    {
+      "name": "adoption_high_ge_mode",
+      "kind": "greater_or_equal",
+      "left": "adoption_factor_high",
+      "right": "adoption_factor_mode"
+    },
+    {
+      "name": "ci_quantiles_ordered",
+      "kind": "greater_than",
+      "left": "ci_upper_quantile",
+      "right": "ci_lower_quantile"
+    }
+  ],
+  "regimes": {
+    "standard_studio": {
+      "description": "Balanced interactive comparison and Monte Carlo ROI studio defaults.",
+      "overrides": {}
+    },
+    "high_precision_audit": {
+      "description": "High-sample bootstrap and Monte Carlo audit regime for verification receipts.",
+      "overrides": {
+        "bootstrap_resamples": 2500,
+        "roi_monte_carlo_draws": 6000
+      }
+    },
+    "conservative_roi": {
+      "description": "Lower-bound adoption and recovery sensitivity check regime.",
+      "overrides": {
+        "rework_recovery_fraction_low": 0.35,
+        "rework_recovery_fraction_mode": 0.5,
+        "rework_recovery_fraction_high": 0.65,
+        "adoption_factor_low": 0.75,
+        "adoption_factor_mode": 0.85,
+        "adoption_factor_high": 0.95
+      }
+    }
+  }
+}

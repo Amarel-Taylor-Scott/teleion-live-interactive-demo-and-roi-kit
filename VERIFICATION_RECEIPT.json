@@ -1,0 +1,651 @@
+{
+  "schema_id": "universal.interactive_demo_and_roi.verification_receipt.v1",
+  "queue_item": "Q-31",
+  "repository_path": ".",
+  "generated_at_utc": "2026-12-27T03:12:35.583120+00:00",
+  "evidence_kind": "measured",
+  "grid_provenance": {
+    "grid_id": "comparative_retrieval_and_roi_grid",
+    "generation": 1,
+    "regime": "standard_studio",
+    "cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+    "ledger_state": "promoted"
+  },
+  "measured_evidence_banner": {
+    "badge": "Measured 2026-12-26",
+    "headline": "Real benchmark proof behind this live demo",
+    "items": [
+      {
+        "id": "staging_release_94",
+        "metric": "7/7 (100.0%) vs 1/7 (14.3%)",
+        "detail": "Staging Release 94 accuracy (+85.7 pts lift, zero cross-tenant leaks)",
+        "evidence_label": "measured 2026-12-26"
+      },
+      {
+        "id": "q03_ndcg_at_5",
+        "metric": "96.65 vs 68.08 NDCG@5",
+        "detail": "Q-03 combined graph and vector ranking lift (+28.57 pts)",
+        "evidence_label": "measured 2026-12-26"
+      },
+      {
+        "id": "q10_fresh_phrasing",
+        "metric": "+43.75 recall lift",
+        "detail": "Q-10 fresh-phrasing retrieval lift on unseen question wording",
+        "evidence_label": "measured 2026-12-26"
+      }
+    ]
+  },
+  "simulation_summary": {
+    "evidence_label": "modeled 2026-12-26",
+    "scenario_count": 8,
+    "non_overlapping_accuracy_ci_count": 8,
+    "all_scenarios_non_overlapping_ci": true,
+    "aggregate": {
+      "stateless": {
+        "accuracy": {
+          "score": 16.33,
+          "ci_low": 15.08,
+          "ci_high": 17.54,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "relevance": {
+          "score": 42.71,
+          "ci_low": 41.54,
+          "ci_high": 43.88,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "reliability": {
+          "score": 18.56,
+          "ci_low": 17.62,
+          "ci_high": 19.52,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "confidence": {
+          "score": 20.6,
+          "ci_low": 19.75,
+          "ci_high": 21.54,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "novelty": {
+          "score": 12.35,
+          "ci_low": 11.83,
+          "ci_high": 12.9,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "composite": {
+          "score": 22.3,
+          "ci_low": 21.27,
+          "ci_high": 23.26,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        }
+      },
+      "enriched": {
+        "accuracy": {
+          "score": 95.81,
+          "ci_low": 95.42,
+          "ci_high": 96.23,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "relevance": {
+          "score": 95.81,
+          "ci_low": 95.44,
+          "ci_high": 96.19,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "reliability": {
+          "score": 95.69,
+          "ci_low": 95.31,
+          "ci_high": 96.06,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "confidence": {
+          "score": 94.67,
+          "ci_low": 94.29,
+          "ci_high": 95.04,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "novelty": {
+          "score": 92.42,
+          "ci_low": 91.83,
+          "ci_high": 93.0,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        },
+        "composite": {
+          "score": 95.28,
+          "ci_low": 94.9,
+          "ci_high": 95.61,
+          "ci_level_pct": 95.0,
+          "sample_count": 48
+        }
+      },
+      "accuracy_lift": {
+        "score": 79.48,
+        "ci_low": 78.1,
+        "ci_high": 80.83,
+        "ci_level_pct": 95.0,
+        "sample_count": 48
+      },
+      "composite_lift": {
+        "score": 72.98,
+        "ci_low": 71.7,
+        "ci_high": 74.16,
+        "ci_level_pct": 95.0,
+        "sample_count": 48
+      },
+      "mean_stateless_latency_ms": 1965.0,
+      "mean_enriched_latency_ms": 327.5,
+      "mean_speedup_ratio": 6.0
+    }
+  },
+  "roi_summary": {
+    "evidence_label": "modeled 2026-12-26",
+    "presets": [
+      {
+        "id": "solo_operator",
+        "label": "Solo Operator (1 bot)",
+        "estimate": {
+          "evidence_label": "modeled 2026-12-26",
+          "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+          "regime": "standard_studio",
+          "inputs": {
+            "agent_count": 1,
+            "weekly_rework_hours": 4.0,
+            "hourly_rate_usd": 75.0,
+            "monthly_subscription_price_usd": 49.0,
+            "coordination_multiplier": 1.0,
+            "monthly_baseline_rework_hours": 17.33
+          },
+          "monte_carlo_draws": 4000,
+          "ci_level_pct": 95.0,
+          "monthly_hours_saved": {
+            "mean": 9.94,
+            "ci_low": 7.75,
+            "ci_high": 12.09
+          },
+          "avoided_rework_usd": {
+            "mean": 745.52,
+            "ci_low": 581.14,
+            "ci_high": 907.02
+          },
+          "net_monthly_value_usd": {
+            "mean": 696.52,
+            "ci_low": 532.14,
+            "ci_high": 858.02
+          },
+          "payback_multiple": {
+            "mean": 15.2,
+            "ci_low": 11.9,
+            "ci_high": 18.5
+          },
+          "payback_days": {
+            "mean": 2.0,
+            "ci_low": 1.6,
+            "ci_high": 2.5
+          }
+        }
+      },
+      {
+        "id": "small_team",
+        "label": "Small Team (5 bots)",
+        "estimate": {
+          "evidence_label": "modeled 2026-12-26",
+          "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+          "regime": "standard_studio",
+          "inputs": {
+            "agent_count": 5,
+            "weekly_rework_hours": 6.0,
+            "hourly_rate_usd": 85.0,
+            "monthly_subscription_price_usd": 49.0,
+            "coordination_multiplier": 1.48,
+            "monthly_baseline_rework_hours": 38.54
+          },
+          "monte_carlo_draws": 4000,
+          "ci_level_pct": 95.0,
+          "monthly_hours_saved": {
+            "mean": 22.1,
+            "ci_low": 17.23,
+            "ci_high": 26.89
+          },
+          "avoided_rework_usd": {
+            "mean": 1878.72,
+            "ci_low": 1464.48,
+            "ci_high": 2285.71
+          },
+          "net_monthly_value_usd": {
+            "mean": 1829.72,
+            "ci_low": 1415.48,
+            "ci_high": 2236.71
+          },
+          "payback_multiple": {
+            "mean": 38.3,
+            "ci_low": 29.9,
+            "ci_high": 46.6
+          },
+          "payback_days": {
+            "mean": 0.8,
+            "ci_low": 0.6,
+            "ci_high": 1.0
+          }
+        }
+      },
+      {
+        "id": "agency_ops",
+        "label": "Multi-Client Agency (15 bots)",
+        "estimate": {
+          "evidence_label": "modeled 2026-12-26",
+          "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+          "regime": "standard_studio",
+          "inputs": {
+            "agent_count": 15,
+            "weekly_rework_hours": 10.0,
+            "hourly_rate_usd": 95.0,
+            "monthly_subscription_price_usd": 49.0,
+            "coordination_multiplier": 1.96,
+            "monthly_baseline_rework_hours": 84.8
+          },
+          "monte_carlo_draws": 4000,
+          "ci_level_pct": 95.0,
+          "monthly_hours_saved": {
+            "mean": 48.63,
+            "ci_low": 37.91,
+            "ci_high": 59.17
+          },
+          "avoided_rework_usd": {
+            "mean": 4620.14,
+            "ci_low": 3601.45,
+            "ci_high": 5621.01
+          },
+          "net_monthly_value_usd": {
+            "mean": 4571.14,
+            "ci_low": 3552.45,
+            "ci_high": 5572.01
+          },
+          "payback_multiple": {
+            "mean": 94.3,
+            "ci_low": 73.5,
+            "ci_high": 114.7
+          },
+          "payback_days": {
+            "mean": 0.3,
+            "ci_low": 0.3,
+            "ci_high": 0.4
+          }
+        }
+      },
+      {
+        "id": "large_fleet",
+        "label": "Large Fleet (50 bots)",
+        "estimate": {
+          "evidence_label": "modeled 2026-12-26",
+          "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+          "regime": "standard_studio",
+          "inputs": {
+            "agent_count": 50,
+            "weekly_rework_hours": 15.0,
+            "hourly_rate_usd": 100.0,
+            "monthly_subscription_price_usd": 49.0,
+            "coordination_multiplier": 2.96,
+            "monthly_baseline_rework_hours": 192.27
+          },
+          "monte_carlo_draws": 4000,
+          "ci_level_pct": 95.0,
+          "monthly_hours_saved": {
+            "mean": 110.26,
+            "ci_low": 85.95,
+            "ci_high": 134.15
+          },
+          "avoided_rework_usd": {
+            "mean": 11026.27,
+            "ci_low": 8595.08,
+            "ci_high": 13414.89
+          },
+          "net_monthly_value_usd": {
+            "mean": 10977.27,
+            "ci_low": 8546.08,
+            "ci_high": 13365.89
+          },
+          "payback_multiple": {
+            "mean": 225.0,
+            "ci_low": 175.4,
+            "ci_high": 273.8
+          },
+          "payback_days": {
+            "mean": 0.1,
+            "ci_low": 0.1,
+            "ci_high": 0.2
+          }
+        }
+      }
+    ],
+    "sweep_endpoints": {
+      "min_agents": {
+        "evidence_label": "modeled 2026-12-26",
+        "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+        "regime": "standard_studio",
+        "inputs": {
+          "agent_count": 1,
+          "weekly_rework_hours": 6.0,
+          "hourly_rate_usd": 85.0,
+          "monthly_subscription_price_usd": 49.0,
+          "coordination_multiplier": 1.0,
+          "monthly_baseline_rework_hours": 26.0
+        },
+        "monte_carlo_draws": 4000,
+        "ci_level_pct": 95.0,
+        "monthly_hours_saved": {
+          "mean": 14.91,
+          "ci_low": 11.62,
+          "ci_high": 18.14
+        },
+        "avoided_rework_usd": {
+          "mean": 1267.38,
+          "ci_low": 987.94,
+          "ci_high": 1541.94
+        },
+        "net_monthly_value_usd": {
+          "mean": 1218.38,
+          "ci_low": 938.94,
+          "ci_high": 1492.94
+        },
+        "payback_multiple": {
+          "mean": 25.9,
+          "ci_low": 20.2,
+          "ci_high": 31.5
+        },
+        "payback_days": {
+          "mean": 1.2,
+          "ci_low": 1.0,
+          "ci_high": 1.5
+        }
+      },
+      "max_agents": {
+        "evidence_label": "modeled 2026-12-26",
+        "grid_cell_id": "comparative_retrieval_and_roi_grid:g1:standard_studio:bd68f4218d1b",
+        "regime": "standard_studio",
+        "inputs": {
+          "agent_count": 50,
+          "weekly_rework_hours": 6.0,
+          "hourly_rate_usd": 85.0,
+          "monthly_subscription_price_usd": 49.0,
+          "coordination_multiplier": 2.96,
+          "monthly_baseline_rework_hours": 76.91
+        },
+        "monte_carlo_draws": 4000,
+        "ci_level_pct": 95.0,
+        "monthly_hours_saved": {
+          "mean": 44.11,
+          "ci_low": 34.38,
+          "ci_high": 53.66
+        },
+        "avoided_rework_usd": {
+          "mean": 3748.93,
+          "ci_low": 2922.33,
+          "ci_high": 4561.06
+        },
+        "net_monthly_value_usd": {
+          "mean": 3699.93,
+          "ci_low": 2873.33,
+          "ci_high": 4512.06
+        },
+        "payback_multiple": {
+          "mean": 76.5,
+          "ci_low": 59.6,
+          "ci_high": 93.1
+        },
+        "payback_days": {
+          "mean": 0.4,
+          "ci_low": 0.3,
+          "ci_high": 0.5
+        }
+      },
+      "sweep_length": 50
+    }
+  },
+  "wording_compliance_audit": {
+    "all_surfaces_100": true,
+    "surfaces": {
+      "data/demo_scenarios.json": {
+        "target": "data/demo_scenarios.json",
+        "rules_evaluated": 18,
+        "rules_violated": 0,
+        "total_violation_hits": 0,
+        "em_dash_count": 0,
+        "external_cdn_hits": 0,
+        "wording_compliance": {
+          "score": 100.0,
+          "ci_low": 89.71,
+          "ci_high": 100.0,
+          "ci_level_pct": 95.0,
+          "effective_units": 33.5
+        },
+        "meets_usable_floor": true,
+        "usable_confidence_floor": 70.0,
+        "visible_words": 2722,
+        "open_surface_words": 2722,
+        "open_surface_pre_blocks": 0,
+        "simplicity_score_0_100": 58.0,
+        "positive_anchors": {
+          "canonical_definition": true,
+          "one_price_offer": true,
+          "customer_support": true,
+          "refund_guarantee": true
+        },
+        "all_positive_anchors_present": true,
+        "violations": [],
+        "open_surface_excerpt": "universal.comparative_demo_corpus.v1 2026-12-26 modeled 2026-12-"
+      },
+      "dist/Teleion-Org-Brain-Demo.html": {
+        "target": "dist/Teleion-Org-Brain-Demo.html",
+        "rules_evaluated": 18,
+        "rules_violated": 0,
+        "total_violation_hits": 0,
+        "em_dash_count": 0,
+        "external_cdn_hits": 0,
+        "wording_compliance": {
+          "score": 100.0,
+          "ci_low": 89.71,
+          "ci_high": 100.0,
+          "ci_level_pct": 95.0,
+          "effective_units": 33.5
+        },
+        "meets_usable_floor": true,
+        "usable_confidence_floor": 70.0,
+        "visible_words": 348,
+        "open_surface_words": 265,
+        "open_surface_pre_blocks": 0,
+        "simplicity_score_0_100": 100.0,
+        "positive_anchors": {
+          "canonical_definition": true,
+          "one_price_offer": true,
+          "customer_support": true,
+          "refund_guarantee": true
+        },
+        "all_positive_anchors_present": true,
+        "violations": [],
+        "open_surface_excerpt": "Teleion Labs | Live Org Brain Playground and ROI Studio Teleion "
+      },
+      "reports/DEMO_AND_ROI_REPORT.md": {
+        "target": "reports/DEMO_AND_ROI_REPORT.md",
+        "rules_evaluated": 18,
+        "rules_violated": 0,
+        "total_violation_hits": 0,
+        "em_dash_count": 0,
+        "external_cdn_hits": 0,
+        "wording_compliance": {
+          "score": 100.0,
+          "ci_low": 89.71,
+          "ci_high": 100.0,
+          "ci_level_pct": 95.0,
+          "effective_units": 33.5
+        },
+        "meets_usable_floor": true,
+        "usable_confidence_floor": 70.0,
+        "visible_words": 809,
+        "open_surface_words": 809,
+        "open_surface_pre_blocks": 0,
+        "simplicity_score_0_100": 90.02,
+        "positive_anchors": {
+          "canonical_definition": true,
+          "one_price_offer": true,
+          "customer_support": true,
+          "refund_guarantee": true
+        },
+        "all_positive_anchors_present": true,
+        "violations": [],
+        "open_surface_excerpt": "# Teleion Labs Interactive Playground and ROI Verification Repor"
+      }
+    }
+  },
+  "simplicity_linter_audit": {
+    "target": "dist/Teleion-Org-Brain-Demo.html",
+    "clarity_score_0_100": 100.0,
+    "usable_clarity_floor_0_100": 70.0,
+    "meets_usable_clarity_floor": true,
+    "visible_words": 265,
+    "visible_pre_blocks": 0,
+    "interactive_controls": 4,
+    "jargon_hits_count": 0,
+    "jargon_hits": [],
+    "em_dash_count": 0,
+    "recommendations": []
+  },
+  "playwright_verification": {
+    "html_file": "dist/Teleion-Org-Brain-Demo.html",
+    "all_viewports_clean": true,
+    "viewports": [
+      {
+        "label": "desktop",
+        "width": 1280,
+        "height": 900,
+        "tab_count": 8,
+        "unique_prompts_rendered": 8,
+        "svg_node_count": 10,
+        "console_errors": 0,
+        "console_error_messages": [],
+        "page_errors": 0,
+        "page_error_messages": [],
+        "external_requests": 0,
+        "external_request_urls": [],
+        "horizontal_overflow_px": 0,
+        "roi_default_payback_multiple": 38.3,
+        "roi_default_hours_saved": 22.1,
+        "roi_low_payback_multiple": 25.9,
+        "roi_high_payback_multiple": 1500.2,
+        "interactive_verified": true
+      },
+      {
+        "label": "mobile",
+        "width": 390,
+        "height": 844,
+        "tab_count": 8,
+        "unique_prompts_rendered": 8,
+        "svg_node_count": 10,
+        "console_errors": 0,
+        "console_error_messages": [],
+        "page_errors": 0,
+        "page_error_messages": [],
+        "external_requests": 0,
+        "external_request_urls": [],
+        "horizontal_overflow_px": 0,
+        "roi_default_payback_multiple": 38.3,
+        "roi_default_hours_saved": 22.1,
+        "roi_low_payback_multiple": 25.9,
+        "roi_high_payback_multiple": 1500.2,
+        "interactive_verified": true
+      }
+    ]
+  },
+  "conformance_gates": {
+    "ZeroHardcodedValuesAstGate": "verified",
+    "DomainAgnosticNamingGate": "verified",
+    "AnalogLanguageAndBannedTermGate": "verified",
+    "ZeroEmDashGate": "verified"
+  },
+  "pytest_verification": {
+    "command": "pytest -v",
+    "collected": 11,
+    "succeeded": 11,
+    "failed": 0
+  },
+  "artifact_checksums": {
+    "README.md": {
+      "bytes": 2329,
+      "sha256": "326e3be27d2dd81752f4804cf26a4fd6d901c971a98de42ce98a520365b4365b"
+    },
+    "config/settings_grid.json": {
+      "bytes": 17109,
+      "sha256": "e327a733f650c263abd3af9f6d4979979784d5cd975671da40793039fd522a80"
+    },
+    "config/wording_rules_spec.json": {
+      "bytes": 8584,
+      "sha256": "fa2c1474463d863ba78adab10c5b28dac536f45e1904256d15724a3e73ce19d4"
+    },
+    "data/demo_scenarios.json": {
+      "bytes": 42697,
+      "sha256": "d5ecdbf27b668cfec9d4776888c567b31fb08245f57ceebed6bd5686db153776"
+    },
+    "dist/Teleion-Org-Brain-Demo.html": {
+      "bytes": 78415,
+      "sha256": "1c585e5474b89454de02d92b673c5f2b83e32097d5e2e1f5ffc83653207a2aa0"
+    },
+    "pyproject.toml": {
+      "bytes": 429,
+      "sha256": "bb8deb4f61390950115a6cc222f63cec44f070bbf1f55d0aacc55d53bbc1c9d6"
+    },
+    "reports/DEMO_AND_ROI_REPORT.md": {
+      "bytes": 4376,
+      "sha256": "c9d0f956b2bb5c3c4085eaac36956dd8646fad25ac3b3667b0b632c6ed24aef0"
+    },
+    "reports/simulation_and_roi_summary.json": {
+      "bytes": 74214,
+      "sha256": "ea40e00b38f8e12c896cc10068b1b719f05d97be24334f7ac15ffa3e0e944320"
+    },
+    "src/__init__.py": {
+      "bytes": 631,
+      "sha256": "7bc48e685ca23bab2d1eb9b7e7fd4859ebb4c7df2b7282793284614ca63406ea"
+    },
+    "src/grid_runtime.py": {
+      "bytes": 20435,
+      "sha256": "6a6c7f83079271e3ba12470232e03feba428a010008e2897dc27e21d21f0f07d"
+    },
+    "src/playground_builder.py": {
+      "bytes": 66694,
+      "sha256": "830d21e8ab8682af6d4ecd40a46581f14c4ca446aa3735bed2ecfa414e839d1f"
+    },
+    "src/roi_modeler.py": {
+      "bytes": 12466,
+      "sha256": "8fdde1d4149018fe43bd2980977b7465010f8a6a801e2cd7c4b7212c1688ce50"
+    },
+    "src/scenario_simulator.py": {
+      "bytes": 14894,
+      "sha256": "f381adfa7f1712ead33044b77bad58c32040694da4c9506a9b0ce0f01824f6c2"
+    },
+    "src/wording_auditor.py": {
+      "bytes": 17159,
+      "sha256": "b314f992662a40a7cd11242ea520631fd3703334ae078d476fe1f411f7cf49bf"
+    },
+    "tests/__init__.py": {
+      "bytes": 73,
+      "sha256": "76a47e2bbede21ae43070fe619f2edabd1a7f401ba7622198ef72db262e815f8"
+    },
+    "tests/test_conformance.py": {
+      "bytes": 7789,
+      "sha256": "3d4d0db7409ebdf542909c17da753494dc4437c223db49360c451ce3445ed5fb"
+    },
+    "tests/test_demo_and_roi.py": {
+      "bytes": 12572,
+      "sha256": "2c855fb22e1f124dd0701ef22498cd011e8410ed4b1c1fc0c2075ebcad142ea6"
+    }
+  }
+}

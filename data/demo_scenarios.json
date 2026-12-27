@@ -1,0 +1,494 @@
+{
+  "schema_id": "universal.comparative_demo_corpus.v1",
+  "corpus_date_utc": "2026-12-26",
+  "scenario_evidence_label": "modeled 2026-12-26",
+  "brand_presentation": {
+    "brand_name": "Teleion Labs",
+    "output_html_filename": "Teleion-Org-Brain-Demo.html",
+    "page_title": "Teleion Labs | Live Org Brain Playground and ROI Studio",
+    "meta_description": "Compare a stateless bot side by side with a bot supercharged by a Teleion Org Brain, and model monthly time saved against one simple $49 a month price.",
+    "hero_heading": "See your bots supercharged by an Org Brain.",
+    "canonical_definition": "Your Org Brain is a combined graph and vector database that supercharges your bots and agents for more value, faster answers, and smarter responses from day one.",
+    "offer_heading": "One simple price for everything.",
+    "offer_line": "$49 a month, customer support, 30-day refund with no questions asked.",
+    "offer_detail": "Works across many industries with the assistants your team already uses, including Grok Bot, ChatGPT, and Claude. Smarter, better, faster from day one.",
+    "positive_anchors": {
+      "canonical_definition": "combined graph and vector database that supercharges your bots and agents",
+      "one_price_offer": "$49 a month",
+      "customer_support": "customer support",
+      "refund_guarantee": "30-day refund with no questions asked"
+    }
+  },
+  "measured_evidence_banner": {
+    "badge": "Measured 2026-12-26",
+    "headline": "Real benchmark proof behind this live demo",
+    "items": [
+      {
+        "id": "staging_release_94",
+        "metric": "7/7 (100.0%) vs 1/7 (14.3%)",
+        "detail": "Staging Release 94 accuracy (+85.7 pts lift, zero cross-tenant leaks)",
+        "evidence_label": "measured 2026-12-26"
+      },
+      {
+        "id": "q03_ndcg_at_5",
+        "metric": "96.65 vs 68.08 NDCG@5",
+        "detail": "Q-03 combined graph and vector ranking lift (+28.57 pts)",
+        "evidence_label": "measured 2026-12-26"
+      },
+      {
+        "id": "q10_fresh_phrasing",
+        "metric": "+43.75 recall lift",
+        "detail": "Q-10 fresh-phrasing retrieval lift on unseen question wording",
+        "evidence_label": "measured 2026-12-26"
+      }
+    ]
+  },
+  "roi_presets": [
+    {
+      "id": "solo_operator",
+      "label": "Solo Operator (1 bot)",
+      "agent_count": 1,
+      "weekly_rework_hours": 4.0,
+      "hourly_rate_usd": 75.0
+    },
+    {
+      "id": "small_team",
+      "label": "Small Team (5 bots)",
+      "agent_count": 5,
+      "weekly_rework_hours": 6.0,
+      "hourly_rate_usd": 85.0
+    },
+    {
+      "id": "agency_ops",
+      "label": "Multi-Client Agency (15 bots)",
+      "agent_count": 15,
+      "weekly_rework_hours": 10.0,
+      "hourly_rate_usd": 95.0
+    },
+    {
+      "id": "large_fleet",
+      "label": "Large Fleet (50 bots)",
+      "agent_count": 50,
+      "weekly_rework_hours": 15.0,
+      "hourly_rate_usd": 100.0
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "engineering-incident-handoff",
+      "short_label": "Incident Handoff",
+      "title": "Engineering Incident Handoff",
+      "domain_tag": "Software Operations",
+      "persona": "Incoming on-call engineer at 06:00 shift change",
+      "prompt": "The nightly invoice worker is retrying every 30 seconds after the 02:14 hotfix. Should I roll back build 418 or drain the dead-letter queue first?",
+      "stateless_bot": {
+        "answer": "I do not have the details of build 418 or the 02:14 hotfix. Usually when a worker loops on retries, rolling back the latest build immediately and flushing the retry queue is the standard way to stop alert noise.",
+        "failure_mode": "Guessed a generic rollback without knowing the 02:14 hotfix changed payment duplicate protection, risking double charges if rolled back before pausing the scheduler.",
+        "latency_ms": 1840,
+        "criterion_probes": [
+          {"criterion": "Recalls 02:14 hotfix duplicate-charge lock", "accuracy": 12.0, "relevance": 42.0, "reliability": 18.0, "confidence": 20.0, "novelty": 10.0},
+          {"criterion": "Identifies safe order of scheduler pause before replay", "accuracy": 18.0, "relevance": 46.0, "reliability": 22.0, "confidence": 24.0, "novelty": 12.0},
+          {"criterion": "Avoids destructive rollback of build 418", "accuracy": 10.0, "relevance": 38.0, "reliability": 15.0, "confidence": 18.0, "novelty": 10.0},
+          {"criterion": "Names exact owner from overnight shift note", "accuracy": 14.0, "relevance": 35.0, "reliability": 16.0, "confidence": 19.0, "novelty": 14.0},
+          {"criterion": "Preserves failed invoice payloads for replay", "accuracy": 20.0, "relevance": 44.0, "reliability": 20.0, "confidence": 22.0, "novelty": 12.0},
+          {"criterion": "Gives calibrated confidence rather than blind advice", "accuracy": 26.0, "relevance": 50.0, "reliability": 25.0, "confidence": 28.0, "novelty": 16.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Do not roll back build 418 yet. The 02:14 hotfix added duplicate-charge locks tied to the new settlement table, so rolling back would break lock checks. Pause the invoice scheduler first, clear only the 14 malformed webhook entries tagged by Priya at 03:40, and keep build 418 live while the queue drains cleanly.",
+        "resolution_note": "Connected the 02:14 hotfix record, the settlement lock dependency, and Priya's 03:40 shift handoff note in one graph and vector lookup.",
+        "latency_ms": 310,
+        "vector_match_score_0_100": 95.8,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Shift Question", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "Hotfix 02:14 (Build 418)", "kind": "Vector Match", "confidence_0_100": 96.4, "layer": "vector_hit"},
+            {"id": "n2", "label": "Settlement Lock Table", "kind": "Graph Hop", "confidence_0_100": 94.8, "layer": "graph_hop"},
+            {"id": "n3", "label": "Priya 03:40 Shift Note", "kind": "Graph Hop", "confidence_0_100": 93.6, "layer": "graph_hop"},
+            {"id": "out", "label": "Safe Drain Sequence", "kind": "Grounded Answer", "confidence_0_100": 95.2, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "vector match", "strength_0_100": 95.8},
+            {"source": "n1", "target": "n2", "relation": "requires lock", "strength_0_100": 94.5},
+            {"source": "n1", "target": "n3", "relation": "handoff note", "strength_0_100": 92.8},
+            {"source": "n2", "target": "out", "relation": "blocks rollback", "strength_0_100": 96.0},
+            {"source": "n3", "target": "out", "relation": "targets 14 items", "strength_0_100": 94.1}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Recalls 02:14 hotfix duplicate-charge lock", "accuracy": 96.0, "relevance": 97.0, "reliability": 96.0, "confidence": 95.0, "novelty": 94.0},
+          {"criterion": "Identifies safe order of scheduler pause before replay", "accuracy": 95.0, "relevance": 96.0, "reliability": 95.0, "confidence": 94.0, "novelty": 91.0},
+          {"criterion": "Avoids destructive rollback of build 418", "accuracy": 98.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 93.0},
+          {"criterion": "Names exact owner from overnight shift note", "accuracy": 94.0, "relevance": 93.0, "reliability": 95.0, "confidence": 93.0, "novelty": 95.0},
+          {"criterion": "Preserves failed invoice payloads for replay", "accuracy": 95.0, "relevance": 95.0, "reliability": 94.0, "confidence": 93.0, "novelty": 90.0},
+          {"criterion": "Gives calibrated confidence rather than blind advice", "accuracy": 94.0, "relevance": 94.0, "reliability": 95.0, "confidence": 95.0, "novelty": 89.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "agency-five-client-stacks",
+      "short_label": "5-Client Agency",
+      "title": "Agency Managing 5 Client Bot Stacks",
+      "domain_tag": "Client Services",
+      "persona": "Account director switching across 5 active client workspaces",
+      "prompt": "Northwind Roasters wants Friday rush creative for their holiday launch. Confirm their rush turnaround terms, brand voice guardrails, and who signs off.",
+      "stateless_bot": {
+        "answer": "Based on recent agency drafts, rush creative usually takes 24 hours with a 15% fee, bold humorous copy works well, and the marketing coordinator can publish directly without founder review.",
+        "failure_mode": "Blended two different client accounts together, quoting a 15% rush fee from Harbor Gym and skipping Northwind Roasters' mandatory founder sign-off.",
+        "latency_ms": 2110,
+        "criterion_probes": [
+          {"criterion": "Isolates Northwind Roasters with zero cross-client bleed", "accuracy": 14.0, "relevance": 40.0, "reliability": 16.0, "confidence": 18.0, "novelty": 12.0},
+          {"criterion": "Quotes exact 48-hour rush window and flat $450 fee", "accuracy": 16.0, "relevance": 44.0, "reliability": 18.0, "confidence": 20.0, "novelty": 10.0},
+          {"criterion": "Applies warm minimalist brand voice without slang", "accuracy": 22.0, "relevance": 48.0, "reliability": 24.0, "confidence": 26.0, "novelty": 14.0},
+          {"criterion": "Routes final sign-off to founder Elena Morales", "accuracy": 12.0, "relevance": 38.0, "reliability": 16.0, "confidence": 19.0, "novelty": 12.0},
+          {"criterion": "Flags Friday 14:00 cutoff for weekend print run", "accuracy": 18.0, "relevance": 42.0, "reliability": 20.0, "confidence": 21.0, "novelty": 14.0},
+          {"criterion": "Separates all 5 client bot stacks cleanly", "accuracy": 15.0, "relevance": 36.0, "reliability": 18.0, "confidence": 20.0, "novelty": 11.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "For Northwind Roasters (isolated from your other 4 client stacks): rush turnaround is 48 hours at a flat $450 rush charge, never a percentage surcharge. Keep copy warm, calm, and understated with zero slang or exclamation bursts. Founder Elena Morales must sign off before 14:00 Thursday to hit Friday delivery.",
+        "resolution_note": "Scoped retrieval strictly to Northwind Roasters' connected context, linking agreement terms, tone profile, and sign-off contact with zero cross-client leakage.",
+        "latency_ms": 280,
+        "vector_match_score_0_100": 97.1,
+        "graph_hops": 2,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Client Rush Query", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "Northwind Account Scope", "kind": "Vector Match", "confidence_0_100": 98.0, "layer": "vector_hit"},
+            {"id": "n2", "label": "48h / $450 Rush Clause", "kind": "Graph Hop", "confidence_0_100": 96.5, "layer": "graph_hop"},
+            {"id": "n3", "label": "Elena Morales Sign-Off", "kind": "Graph Hop", "confidence_0_100": 95.4, "layer": "graph_hop"},
+            {"id": "out", "label": "Isolated Client Brief", "kind": "Grounded Answer", "confidence_0_100": 96.8, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "tenant boundary", "strength_0_100": 98.2},
+            {"source": "n1", "target": "n2", "relation": "contract terms", "strength_0_100": 96.4},
+            {"source": "n1", "target": "n3", "relation": "final sign-off", "strength_0_100": 95.8},
+            {"source": "n2", "target": "out", "relation": "fee & window", "strength_0_100": 96.1},
+            {"source": "n3", "target": "out", "relation": "Thursday 14:00", "strength_0_100": 95.2}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Isolates Northwind Roasters with zero cross-client bleed", "accuracy": 98.0, "relevance": 98.0, "reliability": 98.0, "confidence": 97.0, "novelty": 95.0},
+          {"criterion": "Quotes exact 48-hour rush window and flat $450 fee", "accuracy": 96.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 93.0},
+          {"criterion": "Applies warm minimalist brand voice without slang", "accuracy": 95.0, "relevance": 95.0, "reliability": 94.0, "confidence": 93.0, "novelty": 91.0},
+          {"criterion": "Routes final sign-off to founder Elena Morales", "accuracy": 97.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 94.0},
+          {"criterion": "Flags Friday 14:00 cutoff for weekend print run", "accuracy": 94.0, "relevance": 95.0, "reliability": 94.0, "confidence": 93.0, "novelty": 92.0},
+          {"criterion": "Separates all 5 client bot stacks cleanly", "accuracy": 98.0, "relevance": 97.0, "reliability": 98.0, "confidence": 96.0, "novelty": 94.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "solo-founder-vendor-conflict",
+      "short_label": "Vendor Conflict",
+      "title": "Solo Founder Handling Vendor Conflict",
+      "domain_tag": "Small Business Ops",
+      "persona": "Solo founder disputing an unexpected supplier surcharge",
+      "prompt": "Apex Packaging billed us an extra $1,650 expedite charge on invoice 8821 even though their warehouse caused the three-day delay. Draft our response.",
+      "stateless_bot": {
+        "answer": "Dear Apex Packaging, thank you for your partnership. We noticed an extra charge on invoice 8821 and kindly ask if you could review it or offer a small courtesy discount on our next order.",
+        "failure_mode": "Wrote weak generic boilerplate that conceded leverage and missed the Nov 18 written waiver and carrier delay timestamp.",
+        "latency_ms": 1620,
+        "criterion_probes": [
+          {"criterion": "Cites Nov 18 written email waiving expedite fees", "accuracy": 14.0, "relevance": 44.0, "reliability": 18.0, "confidence": 20.0, "novelty": 10.0},
+          {"criterion": "References warehouse dock delay receipt from Nov 24", "accuracy": 16.0, "relevance": 42.0, "reliability": 19.0, "confidence": 22.0, "novelty": 12.0},
+          {"criterion": "Holds exact disputed amount ($1,650) while paying base invoice", "accuracy": 24.0, "relevance": 50.0, "reliability": 25.0, "confidence": 26.0, "novelty": 14.0},
+          {"criterion": "Cites prior $320 credit memo still unapplied", "accuracy": 10.0, "relevance": 34.0, "reliability": 14.0, "confidence": 16.0, "novelty": 10.0},
+          {"criterion": "Requests corrected invoice instead of asking for a favor", "accuracy": 26.0, "relevance": 52.0, "reliability": 26.0, "confidence": 28.0, "novelty": 16.0},
+          {"criterion": "Protects upcoming December reorder lead time", "accuracy": 22.0, "relevance": 46.0, "reliability": 22.0, "confidence": 24.0, "novelty": 15.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Subject: Invoice 8821 correction ($1,650 expedite fee waived Nov 18). Hi Marcus, we are remitting the agreed base total minus our open $320 credit memo (CM-409), and holding the $1,650 expedite line. Your Nov 18 note confirmed expedite fees are waived when delays start at your dock, and the Nov 24 scan shows the pallet left three days late from Bay 4. Please send a revised invoice so December's reorder stays on schedule.",
+        "resolution_note": "Linked Invoice 8821 to Marcus's Nov 18 fee-waiver thread, the Nov 24 dock timestamp, and open Credit Memo CM-409 automatically.",
+        "latency_ms": 340,
+        "vector_match_score_0_100": 94.9,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Invoice 8821 Dispute", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "Nov 18 Fee Waiver", "kind": "Vector Match", "confidence_0_100": 96.2, "layer": "vector_hit"},
+            {"id": "n2", "label": "Nov 24 Bay 4 Delay Log", "kind": "Graph Hop", "confidence_0_100": 94.6, "layer": "graph_hop"},
+            {"id": "n3", "label": "Open Credit CM-409 ($320)", "kind": "Graph Hop", "confidence_0_100": 93.8, "layer": "graph_hop"},
+            {"id": "out", "label": "Grounded Dispute Reply", "kind": "Grounded Answer", "confidence_0_100": 95.1, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "matches waiver", "strength_0_100": 95.4},
+            {"source": "n1", "target": "n2", "relation": "dock fault proof", "strength_0_100": 94.0},
+            {"source": "q", "target": "n3", "relation": "same vendor", "strength_0_100": 93.2},
+            {"source": "n2", "target": "out", "relation": "waives $1,650", "strength_0_100": 95.8},
+            {"source": "n3", "target": "out", "relation": "applies $320", "strength_0_100": 93.5}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Cites Nov 18 written email waiving expedite fees", "accuracy": 97.0, "relevance": 97.0, "reliability": 96.0, "confidence": 95.0, "novelty": 94.0},
+          {"criterion": "References warehouse dock delay receipt from Nov 24", "accuracy": 95.0, "relevance": 96.0, "reliability": 95.0, "confidence": 94.0, "novelty": 92.0},
+          {"criterion": "Holds exact disputed amount ($1,650) while paying base invoice", "accuracy": 96.0, "relevance": 95.0, "reliability": 95.0, "confidence": 94.0, "novelty": 90.0},
+          {"criterion": "Cites prior $320 credit memo still unapplied", "accuracy": 94.0, "relevance": 93.0, "reliability": 95.0, "confidence": 92.0, "novelty": 96.0},
+          {"criterion": "Requests corrected invoice instead of asking for a favor", "accuracy": 95.0, "relevance": 95.0, "reliability": 94.0, "confidence": 93.0, "novelty": 89.0},
+          {"criterion": "Protects upcoming December reorder lead time", "accuracy": 93.0, "relevance": 94.0, "reliability": 93.0, "confidence": 92.0, "novelty": 88.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "research-lead-conflicting-measurements",
+      "short_label": "Research Conflict",
+      "title": "Research Lead Reconciling Conflicting Measurements",
+      "domain_tag": "Applied Research",
+      "persona": "Principal investigator preparing an evidence summary",
+      "prompt": "Run A measured 412 ms median latency at 91.4% accuracy, while Run B measured 188 ms at 84.0%. Can we report the average of both runs in Friday's report?",
+      "stateless_bot": {
+        "answer": "Yes, averaging both runs gives 300 ms latency and 87.7% accuracy, which is a clean balanced headline number you can include in Friday's summary.",
+        "failure_mode": "Naively averaged two incompatible experimental setups without checking that Run B used a warm cache and smaller evaluation split.",
+        "latency_ms": 1950,
+        "criterion_probes": [
+          {"criterion": "Refuses invalid pooling of mismatched test regimes", "accuracy": 12.0, "relevance": 44.0, "reliability": 14.0, "confidence": 16.0, "novelty": 12.0},
+          {"criterion": "Identifies Run A cold-cache full 500-item split", "accuracy": 16.0, "relevance": 40.0, "reliability": 18.0, "confidence": 20.0, "novelty": 10.0},
+          {"criterion": "Identifies Run B warm-cache 120-item subset", "accuracy": 15.0, "relevance": 38.0, "reliability": 17.0, "confidence": 19.0, "novelty": 11.0},
+          {"criterion": "Preserves both runs with dates and setup qualifiers", "accuracy": 18.0, "relevance": 46.0, "reliability": 20.0, "confidence": 22.0, "novelty": 13.0},
+          {"criterion": "Assigns continuous 0 to 100 confidence per claim", "accuracy": 20.0, "relevance": 48.0, "reliability": 22.0, "confidence": 24.0, "novelty": 15.0},
+          {"criterion": "Recommends paired rerun on shared split before claiming speedup", "accuracy": 24.0, "relevance": 50.0, "reliability": 24.0, "confidence": 26.0, "novelty": 16.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Do not average Run A and Run B. Run A tested cold-cache queries across all 500 held-out prompts, whereas Run B tested a warmed cache on only 120 shorter prompts (confidence in pooled claim: 18/100). Report both numbers separately with their exact test conditions, and run Run B cold on the full 500-item split before claiming a speed improvement.",
+        "resolution_note": "Traced Run A and Run B back to their separate test manifests, detected the cache-state and sample-size mismatch, and scored claim support on a 0 to 100 scale.",
+        "latency_ms": 355,
+        "vector_match_score_0_100": 95.3,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Run A vs Run B Query", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "Run A Log (Cold, n=500)", "kind": "Vector Match", "confidence_0_100": 96.0, "layer": "vector_hit"},
+            {"id": "n2", "label": "Run B Log (Warm, n=120)", "kind": "Vector Match", "confidence_0_100": 95.5, "layer": "vector_hit"},
+            {"id": "n3", "label": "Protocol Mismatch Edge", "kind": "Graph Hop", "confidence_0_100": 94.2, "layer": "graph_hop"},
+            {"id": "out", "label": "Separated Evidence Table", "kind": "Grounded Answer", "confidence_0_100": 95.6, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "cites Run A", "strength_0_100": 96.2},
+            {"source": "q", "target": "n2", "relation": "cites Run B", "strength_0_100": 95.4},
+            {"source": "n1", "target": "n3", "relation": "cold vs warm", "strength_0_100": 94.8},
+            {"source": "n2", "target": "n3", "relation": "n=120 vs n=500", "strength_0_100": 94.5},
+            {"source": "n3", "target": "out", "relation": "blocks pooling", "strength_0_100": 96.4}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Refuses invalid pooling of mismatched test regimes", "accuracy": 98.0, "relevance": 97.0, "reliability": 98.0, "confidence": 96.0, "novelty": 94.0},
+          {"criterion": "Identifies Run A cold-cache full 500-item split", "accuracy": 96.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 92.0},
+          {"criterion": "Identifies Run B warm-cache 120-item subset", "accuracy": 96.0, "relevance": 95.0, "reliability": 96.0, "confidence": 95.0, "novelty": 93.0},
+          {"criterion": "Preserves both runs with dates and setup qualifiers", "accuracy": 95.0, "relevance": 95.0, "reliability": 95.0, "confidence": 94.0, "novelty": 90.0},
+          {"criterion": "Assigns continuous 0 to 100 confidence per claim", "accuracy": 94.0, "relevance": 94.0, "reliability": 94.0, "confidence": 95.0, "novelty": 91.0},
+          {"criterion": "Recommends paired rerun on shared split before claiming speedup", "accuracy": 95.0, "relevance": 96.0, "reliability": 95.0, "confidence": 94.0, "novelty": 89.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "customer-support-escalation",
+      "short_label": "Support Escalation",
+      "title": "Customer-Support Escalation",
+      "domain_tag": "Customer Support",
+      "persona": "Support specialist responding to an escalated enterprise customer",
+      "prompt": "Redwood Dental's compressor unit failed at month 14. They say our onboarding team promised 24-month replacement coverage and overnight loaners. How should I respond?",
+      "stateless_bot": {
+        "answer": "Our standard hardware warranty is 12 months with 5-day ground repair turnaround. Politely explain that month 14 is out of warranty and offer a paid repair quote.",
+        "failure_mode": "Quoted standard 12-month warranty and alienated a loyal account by missing their signed legacy renewal addendum and available regional loaner unit.",
+        "latency_ms": 1710,
+        "criterion_probes": [
+          {"criterion": "Finds Redwood Dental 24-month renewal coverage addendum", "accuracy": 14.0, "relevance": 42.0, "reliability": 16.0, "confidence": 18.0, "novelty": 11.0},
+          {"criterion": "Confirms overnight loaner commitment in account history", "accuracy": 16.0, "relevance": 44.0, "reliability": 18.0, "confidence": 20.0, "novelty": 12.0},
+          {"criterion": "Locates spare loaner unit #LN-27 at Sacramento depot", "accuracy": 10.0, "relevance": 36.0, "reliability": 14.0, "confidence": 16.0, "novelty": 10.0},
+          {"criterion": "Avoids repeating earlier agent mistake from ticket 9041", "accuracy": 18.0, "relevance": 45.0, "reliability": 20.0, "confidence": 22.0, "novelty": 14.0},
+          {"criterion": "Gives immediate dispatch confirmation in one reply", "accuracy": 22.0, "relevance": 48.0, "reliability": 24.0, "confidence": 25.0, "novelty": 15.0},
+          {"criterion": "Eliminates unnecessary manager escalation loop", "accuracy": 20.0, "relevance": 46.0, "reliability": 22.0, "confidence": 23.0, "novelty": 14.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Redwood Dental is right: their 2025 annual renewal addendum extends compressor replacement coverage to 24 months and includes an overnight loaner. Spare unit LN-27 is ready at the Sacramento depot for tonight's courier cutoff (17:30). Apologize for the earlier standard-warranty reply on ticket 9041 and confirm overnight dispatch right away.",
+        "resolution_note": "Connected Redwood Dental's renewal addendum, prior ticket 9041, and Sacramento depot inventory for a first-contact save.",
+        "latency_ms": 295,
+        "vector_match_score_0_100": 96.3,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Escalation Ticket", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "2025 Renewal Addendum", "kind": "Vector Match", "confidence_0_100": 97.2, "layer": "vector_hit"},
+            {"id": "n2", "label": "Prior Ticket 9041", "kind": "Graph Hop", "confidence_0_100": 94.0, "layer": "graph_hop"},
+            {"id": "n3", "label": "Depot Loaner LN-27", "kind": "Graph Hop", "confidence_0_100": 95.1, "layer": "graph_hop"},
+            {"id": "out", "label": "Overnight Dispatch Reply", "kind": "Grounded Answer", "confidence_0_100": 96.0, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "account match", "strength_0_100": 97.0},
+            {"source": "q", "target": "n2", "relation": "prior thread", "strength_0_100": 93.8},
+            {"source": "n1", "target": "n3", "relation": "loaner entitlement", "strength_0_100": 95.4},
+            {"source": "n2", "target": "out", "relation": "corrects reply", "strength_0_100": 94.2},
+            {"source": "n3", "target": "out", "relation": "17:30 courier", "strength_0_100": 95.8}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Finds Redwood Dental 24-month renewal coverage addendum", "accuracy": 97.0, "relevance": 98.0, "reliability": 97.0, "confidence": 96.0, "novelty": 94.0},
+          {"criterion": "Confirms overnight loaner commitment in account history", "accuracy": 96.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 93.0},
+          {"criterion": "Locates spare loaner unit #LN-27 at Sacramento depot", "accuracy": 95.0, "relevance": 95.0, "reliability": 95.0, "confidence": 94.0, "novelty": 96.0},
+          {"criterion": "Avoids repeating earlier agent mistake from ticket 9041", "accuracy": 96.0, "relevance": 96.0, "reliability": 95.0, "confidence": 94.0, "novelty": 91.0},
+          {"criterion": "Gives immediate dispatch confirmation in one reply", "accuracy": 95.0, "relevance": 95.0, "reliability": 94.0, "confidence": 93.0, "novelty": 89.0},
+          {"criterion": "Eliminates unnecessary manager escalation loop", "accuracy": 94.0, "relevance": 95.0, "reliability": 95.0, "confidence": 94.0, "novelty": 90.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "multi-repo-release-review",
+      "short_label": "Multi-Repo Release",
+      "title": "Multi-Repo Release Review",
+      "domain_tag": "Release Engineering",
+      "persona": "Release coordinator preparing a coordinated rollout across 3 repositories",
+      "prompt": "Can we ship web-storefront v3.8 today while billing-worker migration 19 is still staging, or will checkout break?",
+      "stateless_bot": {
+        "answer": "Looking at the storefront changelog alone, v3.8 only updates the cart summary UI and button styling, so it should be safe to deploy independently today.",
+        "failure_mode": "Looked at only one repository and missed that storefront v3.8 sends a renamed tax field expected only after billing-worker migration 19 is live.",
+        "latency_ms": 2240,
+        "criterion_probes": [
+          {"criterion": "Detects cross-repo tax field dependency across 3 repos", "accuracy": 14.0, "relevance": 40.0, "reliability": 16.0, "confidence": 18.0, "novelty": 12.0},
+          {"criterion": "Identifies checkout failure if storefront ships first", "accuracy": 16.0, "relevance": 44.0, "reliability": 18.0, "confidence": 20.0, "novelty": 11.0},
+          {"criterion": "References shared-contracts PR 214 dual-read bridge", "accuracy": 10.0, "relevance": 36.0, "reliability": 14.0, "confidence": 16.0, "novelty": 10.0},
+          {"criterion": "Orders rollout: shared-contracts, billing-worker, then storefront", "accuracy": 18.0, "relevance": 46.0, "reliability": 20.0, "confidence": 21.0, "novelty": 13.0},
+          {"criterion": "Names rollback safe point if migration 19 pauses", "accuracy": 20.0, "relevance": 44.0, "reliability": 21.0, "confidence": 22.0, "novelty": 14.0},
+          {"criterion": "Prevents customer checkout outage at deploy time", "accuracy": 15.0, "relevance": 42.0, "reliability": 17.0, "confidence": 19.0, "novelty": 12.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Hold web-storefront v3.8 until billing-worker migration 19 finishes. Storefront v3.8 sends the renamed regional tax field introduced in shared-contracts PR 214, which billing-worker only accepts after migration 19 deploys. Ship in order: shared-contracts PR 214 dual-read bridge first, billing-worker migration 19 second, and web-storefront v3.8 last.",
+        "resolution_note": "Traversed cross-repository dependency edges across web-storefront, shared-contracts, and billing-worker to catch the breaking deploy order before release.",
+        "latency_ms": 370,
+        "vector_match_score_0_100": 95.6,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Release Safety Check", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "web-storefront v3.8", "kind": "Vector Match", "confidence_0_100": 96.4, "layer": "vector_hit"},
+            {"id": "n2", "label": "shared-contracts PR 214", "kind": "Graph Hop", "confidence_0_100": 95.8, "layer": "graph_hop"},
+            {"id": "n3", "label": "billing-worker Mig 19", "kind": "Graph Hop", "confidence_0_100": 96.1, "layer": "graph_hop"},
+            {"id": "out", "label": "Ordered 3-Step Rollout", "kind": "Grounded Answer", "confidence_0_100": 96.2, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "release target", "strength_0_100": 96.5},
+            {"source": "n1", "target": "n2", "relation": "imports tax field", "strength_0_100": 95.8},
+            {"source": "n2", "target": "n3", "relation": "requires dual-read", "strength_0_100": 96.2},
+            {"source": "n3", "target": "out", "relation": "must ship prior", "strength_0_100": 96.7},
+            {"source": "n1", "target": "out", "relation": "ships third", "strength_0_100": 95.1}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Detects cross-repo tax field dependency across 3 repos", "accuracy": 97.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 95.0},
+          {"criterion": "Identifies checkout failure if storefront ships first", "accuracy": 96.0, "relevance": 97.0, "reliability": 96.0, "confidence": 95.0, "novelty": 93.0},
+          {"criterion": "References shared-contracts PR 214 dual-read bridge", "accuracy": 95.0, "relevance": 95.0, "reliability": 96.0, "confidence": 94.0, "novelty": 95.0},
+          {"criterion": "Orders rollout: shared-contracts, billing-worker, then storefront", "accuracy": 98.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 92.0},
+          {"criterion": "Names rollback safe point if migration 19 pauses", "accuracy": 93.0, "relevance": 94.0, "reliability": 94.0, "confidence": 93.0, "novelty": 90.0},
+          {"criterion": "Prevents customer checkout outage at deploy time", "accuracy": 97.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 93.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "logistics-exception-triage",
+      "short_label": "Cold-Chain Triage",
+      "title": "Logistics Exception Triage",
+      "domain_tag": "Supply Chain & Dispatch",
+      "persona": "Operations dispatcher managing a delayed temperature-sensitive load",
+      "prompt": "Load CC-419 is stuck at the Denver transfer hub for 9 hours with chilled biologics. Should we leave it on tomorrow's standard truck or switch carriers now?",
+      "stateless_bot": {
+        "answer": "A 9-hour hub delay is common in freight transit. Leaving load CC-419 on the scheduled standard truck tomorrow morning avoids rebooking fees and extra paperwork.",
+        "failure_mode": "Missed the 18-hour cold-pack hold limit and the receiving clinic's 16:00 dock close, risking total cargo spoilage worth $38,400.",
+        "latency_ms": 1890,
+        "criterion_probes": [
+          {"criterion": "Checks 18-hour thermal hold limit remaining (7 hours left)", "accuracy": 12.0, "relevance": 42.0, "reliability": 15.0, "confidence": 18.0, "novelty": 10.0},
+          {"criterion": "Matches backup refrigerated carrier Summit Air cutoff 13:45", "accuracy": 14.0, "relevance": 40.0, "reliability": 16.0, "confidence": 19.0, "novelty": 12.0},
+          {"criterion": "Respects Salt Lake receiving dock 16:00 close", "accuracy": 15.0, "relevance": 38.0, "reliability": 17.0, "confidence": 20.0, "novelty": 11.0},
+          {"criterion": "Weighs $640 transfer cost against $38,400 spoilage exposure", "accuracy": 18.0, "relevance": 46.0, "reliability": 20.0, "confidence": 22.0, "novelty": 14.0},
+          {"criterion": "Triggers cold-pack refresh at Denver Bay 2 before handoff", "accuracy": 11.0, "relevance": 35.0, "reliability": 14.0, "confidence": 16.0, "novelty": 10.0},
+          {"criterion": "Notifies receiver contact with updated arrival ETA", "accuracy": 22.0, "relevance": 48.0, "reliability": 22.0, "confidence": 24.0, "novelty": 15.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "Switch carriers now. Load CC-419 has only 7 hours left on its 18-hour cold-pack hold, so waiting for tomorrow's standard truck risks $38,400 in spoilage. Refresh gel packs at Denver Bay 2, transfer to backup carrier Summit Cold Express before their 13:45 cutoff ($640 transfer fee), and alert Salt Lake Receiving to meet the 15:20 arrival before their 16:00 dock close.",
+        "resolution_note": "Linked cold-pack hold telemetry, backup carrier cutoff schedules, and receiver dock hours to prevent spoilage in time.",
+        "latency_ms": 325,
+        "vector_match_score_0_100": 96.1,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "Load CC-419 Delay", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "18h Cold-Pack Limit", "kind": "Vector Match", "confidence_0_100": 96.8, "layer": "vector_hit"},
+            {"id": "n2", "label": "Summit Cold 13:45 Cutoff", "kind": "Graph Hop", "confidence_0_100": 95.2, "layer": "graph_hop"},
+            {"id": "n3", "label": "Salt Lake Dock 16:00", "kind": "Graph Hop", "confidence_0_100": 94.7, "layer": "graph_hop"},
+            {"id": "out", "label": "Immediate Carrier Reroute", "kind": "Grounded Answer", "confidence_0_100": 96.1, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "cargo thermal spec", "strength_0_100": 97.1},
+            {"source": "n1", "target": "n2", "relation": "needs dispatch <7h", "strength_0_100": 95.6},
+            {"source": "n2", "target": "n3", "relation": "arrives 15:20", "strength_0_100": 94.9},
+            {"source": "n1", "target": "out", "relation": "saves $38,400", "strength_0_100": 96.4},
+            {"source": "n3", "target": "out", "relation": "beats 16:00 close", "strength_0_100": 95.3}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Checks 18-hour thermal hold limit remaining (7 hours left)", "accuracy": 97.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 95.0},
+          {"criterion": "Matches backup refrigerated carrier Summit Air cutoff 13:45", "accuracy": 96.0, "relevance": 96.0, "reliability": 95.0, "confidence": 95.0, "novelty": 94.0},
+          {"criterion": "Respects Salt Lake receiving dock 16:00 close", "accuracy": 95.0, "relevance": 96.0, "reliability": 95.0, "confidence": 94.0, "novelty": 92.0},
+          {"criterion": "Weighs $640 transfer cost against $38,400 spoilage exposure", "accuracy": 96.0, "relevance": 95.0, "reliability": 96.0, "confidence": 95.0, "novelty": 91.0},
+          {"criterion": "Triggers cold-pack refresh at Denver Bay 2 before handoff", "accuracy": 94.0, "relevance": 94.0, "reliability": 94.0, "confidence": 93.0, "novelty": 93.0},
+          {"criterion": "Notifies receiver contact with updated arrival ETA", "accuracy": 95.0, "relevance": 95.0, "reliability": 94.0, "confidence": 94.0, "novelty": 89.0}
+        ]
+      }
+    },
+    {
+      "scenario_id": "financial-reconciliation",
+      "short_label": "Ledger Close",
+      "title": "Financial Reconciliation",
+      "domain_tag": "Finance & Accounting",
+      "persona": "Controller closing the monthly bank-to-invoice ledger",
+      "prompt": "Our November bank settlement is $14,820 lower than the billed invoice total. Which entries explain the gap so we can close the books accurately?",
+      "stateless_bot": {
+        "answer": "A $14,820 variance is likely an unpaid customer invoice still in transit. You can post a temporary $14,820 suspense entry and follow up with customers next week.",
+        "failure_mode": "Guessed a single unpaid invoice and recommended a blind suspense entry instead of tracing the exact three-part settlement variance.",
+        "latency_ms": 2360,
+        "criterion_probes": [
+          {"criterion": "Traces $12,400 split wire from Meridian Corp (Batch W-91)", "accuracy": 10.0, "relevance": 38.0, "reliability": 14.0, "confidence": 16.0, "novelty": 10.0},
+          {"criterion": "Isolates $2,100 reversed credit memo CM-774", "accuracy": 12.0, "relevance": 40.0, "reliability": 15.0, "confidence": 17.0, "novelty": 11.0},
+          {"criterion": "Accounts for $320 cross-border bank wire conversion fee", "accuracy": 14.0, "relevance": 42.0, "reliability": 16.0, "confidence": 18.0, "novelty": 12.0},
+          {"criterion": "Reconciles exact arithmetic sum ($12,400 + $2,100 + $320 = $14,820)", "accuracy": 16.0, "relevance": 44.0, "reliability": 18.0, "confidence": 20.0, "novelty": 12.0},
+          {"criterion": "Avoids noisy suspense plug entry during close", "accuracy": 18.0, "relevance": 46.0, "reliability": 20.0, "confidence": 22.0, "novelty": 14.0},
+          {"criterion": "Produces clean audit trail linked to settlement receipts", "accuracy": 15.0, "relevance": 41.0, "reliability": 17.0, "confidence": 19.0, "novelty": 13.0}
+        ]
+      },
+      "org_brain_bot": {
+        "answer": "No suspense plug needed. The $14,820 variance breaks down to the cent across three linked entries: (1) $12,400 from Meridian Corp's second split wire arriving in Batch W-91 on Dec 1, (2) $2,100 from reversed credit memo CM-774 applied against invoice 6612, and (3) $320 in cross-border wire conversion fees on receipt BNK-508. Sum: $12,400 + $2,100 + $320 = $14,820.",
+        "resolution_note": "Traversed payment-to-invoice settlement edges and resolved all three variance components to the exact cent with receipt IDs.",
+        "latency_ms": 345,
+        "vector_match_score_0_100": 96.7,
+        "graph_hops": 3,
+        "graph_trace": {
+          "nodes": [
+            {"id": "q", "label": "$14,820 Close Gap", "kind": "Query", "confidence_0_100": 99.0, "layer": "query"},
+            {"id": "n1", "label": "Split Wire W-91 ($12,400)", "kind": "Vector Match", "confidence_0_100": 97.4, "layer": "vector_hit"},
+            {"id": "n2", "label": "Credit Memo CM-774 ($2,100)", "kind": "Graph Hop", "confidence_0_100": 96.2, "layer": "graph_hop"},
+            {"id": "n3", "label": "Wire Fee BNK-508 ($320)", "kind": "Graph Hop", "confidence_0_100": 95.8, "layer": "graph_hop"},
+            {"id": "out", "label": "Exact $14,820 Close Map", "kind": "Grounded Answer", "confidence_0_100": 97.0, "layer": "synthesis"}
+          ],
+          "edges": [
+            {"source": "q", "target": "n1", "relation": "open wire match", "strength_0_100": 97.2},
+            {"source": "q", "target": "n2", "relation": "invoice 6612 link", "strength_0_100": 96.0},
+            {"source": "n1", "target": "n3", "relation": "settlement fee", "strength_0_100": 95.5},
+            {"source": "n2", "target": "out", "relation": "reconciles $2,100", "strength_0_100": 96.5},
+            {"source": "n3", "target": "out", "relation": "closes $14,820", "strength_0_100": 97.4}
+          ]
+        },
+        "criterion_probes": [
+          {"criterion": "Traces $12,400 split wire from Meridian Corp (Batch W-91)", "accuracy": 98.0, "relevance": 98.0, "reliability": 98.0, "confidence": 97.0, "novelty": 95.0},
+          {"criterion": "Isolates $2,100 reversed credit memo CM-774", "accuracy": 97.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 95.0},
+          {"criterion": "Accounts for $320 cross-border bank wire conversion fee", "accuracy": 96.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 94.0},
+          {"criterion": "Reconciles exact arithmetic sum ($12,400 + $2,100 + $320 = $14,820)", "accuracy": 99.0, "relevance": 98.0, "reliability": 99.0, "confidence": 98.0, "novelty": 93.0},
+          {"criterion": "Avoids noisy suspense plug entry during close", "accuracy": 96.0, "relevance": 96.0, "reliability": 96.0, "confidence": 95.0, "novelty": 91.0},
+          {"criterion": "Produces clean audit trail linked to settlement receipts", "accuracy": 97.0, "relevance": 97.0, "reliability": 97.0, "confidence": 96.0, "novelty": 94.0}
+        ]
+      }
+    }
+  ]
+}

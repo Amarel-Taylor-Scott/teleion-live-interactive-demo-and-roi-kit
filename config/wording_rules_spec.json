@@ -1,0 +1,266 @@
+{
+  "schema_id": "universal.surface_copy.wording_rules.v1",
+  "stealth_codepoints_hex": [
+    "200b",
+    "200c",
+    "200d",
+    "feff",
+    "00ad"
+  ],
+  "rules": [
+    {
+      "id": "wr_prices_and_steps_itemization",
+      "category": "definition_itemization",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "prices,?\\s+",
+        "rules|rules,?\\s+",
+        "and\\s+steps|rules\\s+",
+        "and\\s+steps|prices,?\\s+",
+        "promises\\s+and\\s+papers"
+      ],
+      "remediation": "Use the canonical one-sentence definition and benefits instead of itemized process lists."
+    },
+    {
+      "id": "wr_contents_itemization",
+      "category": "definition_itemization",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "every\\s+answer,?\\s+",
+        "decision|decision\\s+",
+        "and\\s+document|price\\s+lists,?\\s+",
+        "contracts\\s+and\\s+notes|questions,?\\s+",
+        "papers\\s+and\\s+tools"
+      ],
+      "remediation": "State benefits rather than listing contents held inside the system."
+    },
+    {
+      "id": "wr_database_repeated_twice",
+      "category": "definition_itemization",
+      "source": "public_wording_policy",
+      "weight": 1.5,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "graph\\s+database\\s+",
+        "and\\s+a\\s+vector\\s+",
+        "database"
+      ],
+      "remediation": "Say database once: a combined graph and vector database."
+    },
+    {
+      "id": "wr_manual_chores_implication",
+      "category": "manual_work_implication",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\byou\\s+",
+        "add\\b|once\\s+you\\s+",
+        "add|add\\s+your\\s+",
+        "information|upload\\s+your\\s+",
+        "files\\s+to|choose\\s+your\\s+",
+        "settings"
+      ],
+      "remediation": "Describe outcomes the system delivers automatically without implying manual chores."
+    },
+    {
+      "id": "wr_delayed_value_implication",
+      "category": "delayed_value_implication",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "the\\s+more\\s+",
+        "you\\s+use\\s+it|\\bover\\s+",
+        "time\\b|every\\s+week\\s+",
+        "it\\s+gets\\s+smarter|smarter\\s+",
+        "every\\s+week|learns\\s+",
+        "as\\s+you\\s+go"
+      ],
+      "remediation": "Emphasize immediate day-one value rather than delayed learning."
+    },
+    {
+      "id": "wr_trade_lockin_framing",
+      "category": "industry_scope",
+      "source": "public_wording_policy",
+      "weight": 1.5,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "pick\\s+your\\s+",
+        "trade|knows\\s+your\\s+",
+        "trade|for\\s+your\\s+",
+        "trade\\b|for\\s+the\\s+",
+        "trades\\b"
+      ],
+      "remediation": "Keep industry phrasing broad and open across many kinds of work."
+    },
+    {
+      "id": "wr_quota_and_count_limits",
+      "category": "pricing_and_offer",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\b\\d[\\d,]*\\s+",
+        "facts\\b|\\bfacts\\b|questions\\s+",
+        "a\\s+month|checks\\s+",
+        "a\\s+month|\\b\\d+\\s+",
+        "Org\\s+Brains?\\b"
+      ],
+      "remediation": "Never display fact counts, monthly question quotas, or numeric Org Brain counts."
+    },
+    {
+      "id": "wr_banned_free_and_launch_copy",
+      "category": "pricing_and_offer",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\bfree\\s+",
+        "plan\\b|\\bfree\\s+",
+        "sandbox\\b|\\bstart\\s+",
+        "free\\b|\\bfree\\s+",
+        "to\\s+use\\b|\\bfor\\s+",
+        "free\\b|\\bfree\\s+",
+        "forever\\b|\\b100%\\s+",
+        "free\\b|\\bopens?\\s+",
+        "later\\b|not\\s+open\\s+",
+        "yet|\\bpaid\\s+",
+        "plans?\\b|\\bmost\\s+",
+        "popular\\b"
+      ],
+      "remediation": "Present the single active monthly price without free-plan or opens-later phrasing."
+    },
+    {
+      "id": "wr_banned_tier_and_card_copy",
+      "category": "pricing_and_offer",
+      "source": "public_wording_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\bplan\\s+",
+        "tiers?\\b|\\bplan\\s+",
+        "cards?\\b|\\bpricing\\s+",
+        "tiers?\\b|\\bteam\\s+",
+        "ops\\b|\\benterprise\\s+",
+        "fleet\\b|\\bagency\\s+",
+        "scale\\b|\\$(?:129|199|499|1,?500|1,?750)(?:/mo|\\s+a\\s+month)"
+      ],
+      "remediation": "Show one simple monthly price for everything with no plan tiers or cards."
+    },
+    {
+      "id": "wr_legacy_terminology",
+      "category": "legacy_terminology",
+      "source": "public_wording_policy",
+      "weight": 1.5,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\bcompany\\s+",
+        "memory\\b|\\borg\\s+",
+        "memory\\b|\\bpolicy\\s+",
+        "grader\\b|\\bvaults?\\b(?!-)"
+      ],
+      "remediation": "Use plain current terminology (Org Brain and questions)."
+    },
+    {
+      "id": "r05_static_manual_term",
+      "category": "analog_language",
+      "source": "analog_epistemic_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "rule",
+        "boo[kt][a-z_]*"
+      ],
+      "remediation": "Replace rigid manual framing with continuous 0 to 100 confidence language."
+    },
+    {
+      "id": "r05_static_bundle_term",
+      "category": "analog_language",
+      "source": "analog_epistemic_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "rule",
+        "[-_ ]packs?"
+      ],
+      "remediation": "Replace static bundle phrasing with living connected knowledge scored 0 to 100."
+    },
+    {
+      "id": "r05_binary_barrier_term",
+      "category": "analog_language",
+      "source": "analog_epistemic_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "(?:contradiction|policy|hygiene|binary|cost)",
+        "\\s+shields?"
+      ],
+      "remediation": "Replace binary barrier language with continuous 0 to 100 scoring."
+    },
+    {
+      "id": "r05_binary_approval_list",
+      "category": "analog_language",
+      "source": "analog_epistemic_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "approved",
+        "\\s+(?:items?|rules?|records?|controls?|polic(?:y|ies)|sources?|answers?|feed)"
+      ],
+      "remediation": "Replace binary approval lists with continuous 0 to 100 evidence confidence levels."
+    },
+    {
+      "id": "r05_binary_verdict_framing",
+      "category": "analog_language",
+      "source": "analog_epistemic_policy",
+      "weight": 1.5,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "\\bpass",
+        "[/-]fail\\b|\\bbinary\\s+",
+        "pass\\b"
+      ],
+      "remediation": "Report continuous 0 to 100 scores and 95% confidence intervals instead of binary verdicts."
+    },
+    {
+      "id": "r08_zero_em_dash",
+      "category": "punctuation_and_style",
+      "source": "plain_prose_policy",
+      "weight": 2.0,
+      "scan_scope": "raw",
+      "codepoint_hex": "2014",
+      "remediation": "Replace U+2014 em dashes with standard commas, periods, or colons."
+    },
+    {
+      "id": "r08_prohibited_external_refs",
+      "category": "operational_hygiene",
+      "source": "plain_prose_policy",
+      "weight": 2.0,
+      "scan_scope": "all_user_copy",
+      "pattern_parts": [
+        "bee",
+        "hiiv|revoked\\s+",
+        "keys?|revoked_",
+        "keys?|oper",
+        "-36a975"
+      ],
+      "remediation": "Remove unrelated newsletter or revoked credential references."
+    },
+    {
+      "id": "r06_dense_engineering_jargon",
+      "category": "public_simplicity",
+      "source": "public_simplicity_policy",
+      "weight": 1.5,
+      "scan_scope": "html_visible",
+      "pattern_parts": [
+        "rfc\\s*8785|\\bjcs\\b|fnv-1a|okapi\\s+bm25|\\bbm25\\b|\\brrf\\b|codegraph|docgraph|ast\\s+symbols?|fts5|vectorize|pkce|os-14|x12\\s+edi|mcpservers|config\\.toml|drop-in\\s+/mcp|\\bapi\\s+keys?\\b"
+      ],
+      "remediation": "Keep dense internal engineering acronyms out of public product pages."
+    }
+  ]
+}

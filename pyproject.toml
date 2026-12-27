@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interactive-comparison-and-roi-kit"
+version = "1.0.0"
+description = "Grid-governed side-by-side graph+vector vs stateless comparison engine, Monte Carlo ROI modeler, wording auditor, and standalone zero-CDN playground builder."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
