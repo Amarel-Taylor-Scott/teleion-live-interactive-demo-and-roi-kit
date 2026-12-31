@@ -1,0 +1,32 @@
+# teleion-live-interactive-demo-and-roi-kit
+
+> Zero-dependency interactive Org Brain side-by-side scenario demo and $49/month ROI calculator built to warm-parchment editorial simplicity standards (MIT).
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/README.md): what it is and how to use it
+
+## On the front page
+
+- [What This Repository Builds](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/README.md#what-this-repository-builds): Side-by-Side Comparative Retrieval Simulator (src/scenario_simulator.py), Deterministic ROI Modeler (src/roi_modeler.py), Zero-CDN Interactive Demo Page (src/playground_builder.py), and Deterministic Wording Auditor (src/wording_auditor.py).
+- [Build and Verification Commands](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/README.md#build-and-verification-commands): All tunable scoring weights, pricing bounds, Monte Carlo draw counts, bootstrap seeds, and viewport dimensions resolve from config/settings_grid.json via src/grid_runtime.py.
+
+## Parts
+
+- [src/__init__.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/__init__.py): Universal comparative retrieval simulator, Monte Carlo ROI modeler, wording auditor, and playground builder. File src/__init__.py.
+- [grid_runtime.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/grid_runtime.py): Grid-first configuration runtime with ParameterBounds, GridLedger, OperationCostLedger, and boundary auto-expansion. File src/grid_runtime.py.
+- [playground_builder.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/playground_builder.py): Standalone zero-CDN interactive comparison playground, report generator, and Playwright verifier. File src/playground_builder.py.
+- [roi_modeler.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/roi_modeler.py): Deterministic Monte Carlo team and solo operator ROI modeler with 95% confidence intervals. File src/roi_modeler.py.
+- [scenario_simulator.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/scenario_simulator.py): Deterministic side-by-side comparative retrieval simulator with bootstrap 95% CIs. File src/scenario_simulator.py.
+- [wording_auditor.py](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/src/wording_auditor.py): Deterministic wording, analog-language, and zero-CDN compliance auditor with Wilson 95% CIs. File src/wording_auditor.py.
+
+## Data and settings
+
+- [settings_grid.json](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/config/settings_grid.json): Settings file config/settings_grid.json of teleion-live-interactive-demo-and-roi-kit.
+- [wording_rules_spec.json](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/config/wording_rules_spec.json): Settings file config/wording_rules_spec.json of teleion-live-interactive-demo-and-roi-kit. Fields: schema_id, stealth_codepoints_hex, rules.
+- [demo_scenarios.json](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/data/demo_scenarios.json): Data file data/demo_scenarios.json of teleion-live-interactive-demo-and-roi-kit.
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/teleion-live-interactive-demo-and-roi-kit/blob/main/graph/connections.jsonl): what belongs to what
